@@ -4,8 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<title>Your Name – UI/UX Designer</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400;600&display=swap">
+<title>Your Name – UI/UX, Branding &amp; Graphic Designer</title>
+<meta name="description" content="UI/UX, branding and graphic designer creating websites, SaaS dashboards, brand identities and marketing visuals. See selected work, experience and services.">
+<meta name="author" content="Your Name">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0A0A12">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Your Name">
+<meta property="og:title" content="Your Name – UI/UX, Branding &amp; Graphic Designer">
+<meta property="og:description" content="Websites, SaaS dashboards, brand identities and marketing visuals. See selected work, experience and services.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Your Name – UI/UX, Branding &amp; Graphic Designer">
+<meta name="twitter:description" content="Websites, SaaS dashboards, brand identities and marketing visuals. See selected work, experience and services.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Structured data: keep the name and services in sync with the visible page. Project data is added by the script below. -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "Your Name – UI/UX, Branding & Graphic Designer", "inLanguage": "en"}, {"@type": "Person", "name": "Your Name", "jobTitle": "UI/UX, Branding & Graphic Designer", "description": "Multidisciplinary designer creating websites, SaaS dashboards, brand identities and marketing visuals.", "knowsLanguage": ["Albanian", "English", "Italian"], "knowsAbout": ["UI/UX design", "Website design", "SaaS and dashboard design", "Design systems", "Branding", "Graphic design", "Prototyping"], "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "UI/UX & Digital Design", "description": "Website and landing page design, SaaS and dashboard interfaces, Wireframes and prototypes, Responsive design, Design systems"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Branding & Visual Identity", "description": "Logo and identity design, Brand guidelines, Typography and color systems, Visual direction, Brand applications"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Graphic & Creative Design", "description": "Social media design, Marketing materials, Presentations, Editorial and print design"}}]}]}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
 /* ===== Tokens ===== */
 :root{
@@ -16,36 +32,38 @@
   --bd:3px solid var(--line);
   --px:'Press Start 2P','Courier New',monospace;
   --body:'Pixelify Sans','Trebuchet MS',sans-serif;
+  --sans:'IBM Plex Sans','Segoe UI',system-ui,-apple-system,sans-serif;
   color-scheme:dark;box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 }
 
-
 /* ===== Base ===== */
 *,*::before,*::after{box-sizing:inherit}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:5rem}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1.2rem/1.5 var(--body);overflow-x:clip}
 a{color:inherit}
 :focus-visible{outline:4px solid var(--cyan);outline-offset:3px}
 ::selection{background:var(--indigo);color:#fff}
+/* Secondary font: a clean sans for reading text. The pixel fonts stay on titles, labels and controls. */
+.hero p,.about .lead,.job-dates,.job-duties,.services-intro,.builder-group > p,.pick span,.tray-hint,.tray-items li,.contact p{font-family:var(--sans)}
 .wrap{max-width:66rem;margin:0 auto;padding:0 1.25rem}
-/* Alternating section backgrounds rely on section order: work (plain), experience (tinted), ... */
+/* Alternating section backgrounds rely on section order: about (plain), experience (tinted), showcase (plain), services (tinted), contact (plain) */
 section{padding:4rem 0}
 section:nth-of-type(even){background:var(--bg2)}
 h2{font:400 clamp(.95rem,2.4vw,1.25rem)/1.4 var(--px);margin:0 0 2rem;display:flex;align-items:center;gap:.8rem}
 h2::before{content:'';flex:none;width:1rem;height:1rem;background:var(--gold);clip-path:polygon(0 0,100% 50%,0 100%)}
 @keyframes blink{50%{opacity:0}}
+/* A title followed by an intro line sits closer to it than a title followed by a component */
+h2.tight{margin-bottom:1rem}
 
-/* Shared "pixel panel" look */
-.level-detail,.job,.steps li{background:var(--panel);border:var(--bd);box-shadow:5px 5px 0 var(--sh)}
-/* Shared chip look */
-.tools li,.job-skills li{border:var(--bd);font-size:1.05rem}
 
 /* ===== Header ===== */
 header{position:sticky;top:0;z-index:20;background:var(--sh);border-bottom:4px solid var(--panel)}
 .header-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem 1.25rem;padding-top:.8rem;padding-bottom:.8rem}
-.logo{font:400 .85rem var(--px);text-decoration:none;color:var(--gold)}
-.logo span{color:var(--cyan)}
+.logo{display:inline-flex;align-items:center;gap:.7rem;font:400 .85rem var(--px);text-decoration:none;color:var(--gold)}
+.logo-mark{position:relative;flex:none;width:30px;height:24px}
+.logo-mark i{position:absolute;top:0;left:0;width:3px;height:3px}
 nav{display:flex;gap:1.25rem}
 nav a{text-decoration:none;color:var(--mut)}
 nav a:hover{color:var(--gold)}
@@ -57,7 +75,7 @@ nav a:hover{color:var(--gold)}
 .hero h1{font:400 clamp(1.15rem,3.6vw,2.2rem)/1.55 var(--px);margin:0 0 1.2rem;max-width:24ch;text-shadow:4px 4px 0 var(--sh)}
 .hero h1 span{color:var(--gold)}
 .hero h1::after{content:'';display:inline-block;width:.55em;height:1em;background:var(--cyan);margin-left:.35em;vertical-align:-.12em;animation:blink 1s steps(2) infinite}
-.hero p{max-width:34rem;margin:0 0 1.6rem;color:var(--ink);font-size:1.3rem}
+.hero p{max-width:34rem;margin:0 0 1.6rem;color:var(--ink);font-size:1.2rem;line-height:1.6}
 .hero-actions{display:flex;flex-wrap:wrap;gap:1rem;margin-bottom:2.2rem}
 .terminal{background:rgba(3,3,8,.9);border:var(--bd);box-shadow:6px 6px 0 var(--sh)}
 .terminal-bar{display:flex;align-items:center;gap:.4rem;padding:.55rem .8rem;border-bottom:var(--bd);color:var(--mut);font-size:1rem}
@@ -74,66 +92,137 @@ nav a:hover{color:var(--gold)}
 .btn--primary::before{content:'';width:.7rem;height:.7rem;background:var(--sh);clip-path:polygon(0 0,100% 50%,0 100%)}
 .btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--indigo)}
 
-/* ===== Level select ===== */
-.level-scroller{overflow-x:auto;padding:2.6rem .6rem 1rem;margin:0 -.6rem;scrollbar-width:thin;scrollbar-color:var(--dim) transparent}
-.level-track{position:relative;display:flex;justify-content:space-between;min-width:34rem}
-.level-track::before{content:'';position:absolute;left:1.7rem;right:1.7rem;top:50%;height:6px;margin-top:-3px;background:repeating-linear-gradient(90deg,var(--dim) 0 12px,transparent 12px 24px)}
-.level-node{all:unset;box-sizing:border-box;position:relative;z-index:1;width:3.4rem;height:3.4rem;display:grid;place-items:center;background:var(--bg);border:var(--bd);box-shadow:4px 4px 0 var(--sh);color:var(--mut);font:400 .75rem var(--px);cursor:pointer;transition:transform .1s,background .1s,color .1s,border-color .1s}
-.level-node:hover,.level-node:focus-visible{border-color:var(--gold);color:var(--gold);transform:translateY(-3px)}
-.level-node.is-selected{background:var(--gold);color:var(--sh);border-color:var(--gold)}
-.level-node:active{transform:translateY(2px);box-shadow:1px 1px 0 var(--sh)}
-.level-node.is-opened::after{content:'';position:absolute;right:-.55rem;top:-.65rem;width:1.15rem;height:1.15rem;background:var(--cyan);clip-path:polygon(50% 0,62% 36%,100% 38%,70% 60%,81% 100%,50% 76%,19% 100%,30% 60%,0 38%,38% 36%)}
-.level-player{position:absolute;top:-2.3rem;left:0;width:4px;height:4px;z-index:2;pointer-events:none;transition:transform .4s steps(8);animation:hop .6s steps(2) infinite}
+/* ===== Showcase ===== */
+.showcase-scroller{overflow-x:auto;padding:3.5rem .6rem 1rem;margin:0 -.6rem;scrollbar-width:thin;scrollbar-color:var(--dim) transparent}
+.showcase-track{position:relative;display:flex;justify-content:space-between;min-width:34rem}
+.showcase-track::before{content:'';position:absolute;left:1.7rem;right:1.7rem;top:50%;height:6px;margin-top:-3px;background:repeating-linear-gradient(90deg,var(--dim) 0 12px,transparent 12px 24px)}
+.showcase-node{all:unset;box-sizing:border-box;position:relative;z-index:1;width:3.4rem;height:3.4rem;display:grid;place-items:center;background:var(--bg);border:var(--bd);box-shadow:4px 4px 0 var(--sh);color:var(--mut);font:400 .75rem var(--px);cursor:pointer;transition:transform .1s,background .1s,color .1s,border-color .1s}
+.showcase-node:hover,.showcase-node:focus-visible{border-color:var(--gold);color:var(--gold);transform:translateY(-3px)}
+.showcase-node.is-selected{background:var(--gold);color:var(--sh);border-color:var(--gold)}
+.showcase-node:active{transform:translateY(2px);box-shadow:1px 1px 0 var(--sh)}
+.showcase-node.is-opened::after{content:'';position:absolute;right:-.55rem;top:-.65rem;width:1.15rem;height:1.15rem;background:var(--cyan);clip-path:polygon(50% 0,62% 36%,100% 38%,70% 60%,81% 100%,50% 76%,19% 100%,30% 60%,0 38%,38% 36%)}
+.showcase-player{position:absolute;left:0;width:4px;height:4px;z-index:2;pointer-events:none;transition:transform .4s steps(8);animation:hop .6s steps(2) infinite}
 @keyframes hop{50%{margin-top:-4px}}
-.level-detail{display:grid;grid-template-columns:15rem 1fr auto;gap:1.2rem;align-items:center;margin-top:1.2rem}
-.level-thumb{display:block;align-self:stretch;background:var(--bg);border-right:var(--bd)}
-.level-thumb svg,.level-thumb img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:20/9}
-.level-info{padding:.9rem 0}
-.level-info small{display:block;color:var(--cyan);font:400 .58rem var(--px);margin-bottom:.5rem}
-.level-info b{display:block;font-weight:600;font-size:1.4rem;line-height:1.2}
-.level-info span{color:var(--mut);font-size:1.05rem}
-.level-info p{margin:.4rem 0 0;max-width:34rem;font-size:1.1rem;line-height:1.4}
-.level-open{all:unset;cursor:pointer;margin:0 1.2rem;padding:.9rem 1rem;background:var(--sh);color:#fff;font:400 .62rem/1.4 var(--px);border:var(--bd);border-color:var(--sh);box-shadow:4px 4px 0 var(--indigo);transition:color .1s,transform .1s,box-shadow .1s}
-.level-open:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--indigo)}
-.level-open:active{color:var(--gold);transform:translate(3px,3px);box-shadow:1px 1px 0 var(--sh)}
-.level-open.is-opened{color:var(--gold)}
+.showcase-detail{all:unset;box-sizing:border-box;display:grid;grid-template-columns:17rem 1fr;width:100%;margin-top:1.2rem;background:var(--panel);border:var(--bd);box-shadow:5px 5px 0 var(--sh);cursor:pointer;transition:transform .12s,border-color .12s,box-shadow .12s}
+.showcase-detail:hover{transform:translate(-3px,-3px);border-color:var(--gold);box-shadow:8px 8px 0 var(--indigo)}
+.showcase-detail:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--sh)}
+.showcase-thumb{display:block;align-self:stretch;overflow:hidden;background:var(--bg);border-right:var(--bd)}
+.showcase-thumb svg,.showcase-thumb img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:20/9;transition:transform .3s}
+.showcase-detail:hover .showcase-thumb svg,.showcase-detail:hover .showcase-thumb img{transform:scale(1.05)}
+/* Reading order: title first, then the one-line summary, then the small details */
+.showcase-info{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.5rem;padding:1.4rem 1.6rem}
+.showcase-info small{color:var(--mut);font:400 .55rem var(--px)}
+.showcase-info b{font-weight:600;font-size:2rem;line-height:1.1;color:var(--ink)}
+.showcase-meta{color:var(--cyan);font-size:1.05rem}
+.showcase-summary{max-width:32rem;color:var(--mut);font-size:1.1rem;line-height:1.45}
+.showcase-cta{margin-top:.8rem;padding:.8rem 1rem;background:var(--sh);color:#fff;font:400 .62rem/1.4 var(--px);border:var(--bd);border-color:var(--sh);box-shadow:4px 4px 0 var(--indigo);transition:color .1s}
+.showcase-detail:active .showcase-cta,.showcase-detail.is-opened .showcase-cta{color:var(--gold)}
 
-/* ===== Experience ===== */
-.experience-list{list-style:none;margin:0;padding:0;display:grid;gap:1.25rem}
-.job{display:grid;grid-template-columns:10rem 1fr;gap:1.5rem;align-items:start;padding:1.25rem 1.4rem;transition:transform .12s,border-color .12s,box-shadow .12s}
-.job:hover{transform:translate(-3px,-3px);border-color:var(--gold);box-shadow:8px 8px 0 var(--indigo)}
-.job-dates b{display:block;font:400 .62rem/1.7 var(--px);color:var(--cyan)}
-.job-dates span{color:var(--mut);font-size:1.05rem}
-.job-body{display:flex;gap:1rem;align-items:flex-start}
-.job-badge{flex:none;width:3rem;height:3rem;display:grid;place-items:center;background:var(--bg);border:var(--bd);font:400 .65rem var(--px);color:var(--gold)}
-.job h3{margin:0;font-weight:600;font-size:1.4rem;line-height:1.25}
-.job.is-current h3::after{content:'NOW';margin-left:.7rem;font:400 .55rem var(--px);background:var(--gold);color:var(--sh);padding:.3rem .45rem;vertical-align:.2rem}
-.job-company{margin:.15rem 0 .8rem;color:var(--mut)}
-.job-skills{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:0;padding:0}
-.job-skills li{background:var(--bg);padding:.05rem .65rem}
-.job-skills li:last-child{color:var(--mut)}
+/* ===== Level select (experience timeline) ===== */
+.experience-list{list-style:none;margin:0;padding:0}
+.job{--row-pad:1.2rem;--marker-top:.4rem;--marker-size:1rem;display:grid;grid-template-columns:11rem 2.5rem 1fr;grid-template-areas:'dates marker body';align-items:start;padding:var(--row-pad) 1.25rem;transition:background .15s}
+.job:hover{background:linear-gradient(90deg,rgba(242,201,76,.07),transparent 75%)}
+.job-dates{grid-area:dates;padding-top:.2rem;color:var(--mut);font-size:1.05rem}
+.job-marker{grid-area:marker;position:relative;align-self:stretch}
+.job-marker::before{content:'';position:absolute;left:50%;top:calc(var(--row-pad) * -1);bottom:calc(var(--row-pad) * -1);width:3px;margin-left:-1.5px;background:var(--line)}
+.job:first-child .job-marker::before{top:calc(var(--marker-top) + var(--marker-size) / 2)}
+.job:last-child .job-marker::before{bottom:auto;height:calc(var(--row-pad) + var(--marker-top) + var(--marker-size) / 2)}
+.job-marker::after{content:'';position:absolute;left:50%;top:var(--marker-top);width:var(--marker-size);height:var(--marker-size);margin-left:calc(var(--marker-size) / -2);background:var(--bg2);border:3px solid var(--dim);transition:background .15s,border-color .15s}
+.job.is-current .job-marker::after,.job:hover .job-marker::after{background:var(--gold);border-color:var(--gold)}
+.job-body{grid-area:body}
+.job h3{margin:0;font-weight:600;font-size:1.4rem;line-height:1.25;transition:color .15s}
+.job:hover h3{color:var(--gold)}
+.job-at{color:var(--cyan)}
+.job h3 + .job-duties{margin-top:.5rem}
+.job-duties{max-width:44rem;margin:0;color:var(--mut);font-size:1.05rem;line-height:1.55}
 
-/* ===== Process ===== */
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:1.5rem;counter-reset:step}
-.steps li{counter-increment:step;padding:1rem}
-.steps li::before{content:'STEP ' counter(step);display:block;font:400 .6rem var(--px);color:var(--cyan);margin-bottom:.7rem}
-.steps b{display:block;font-weight:600;font-size:1.3rem}
-.steps span{color:var(--mut);font-size:1.1rem}
+/* ===== Services: build your project ===== */
+.services-intro{max-width:40rem;margin:0 0 2rem;color:var(--mut);font-size:1.2rem;line-height:1.6}
+.builder{background:var(--panel);border:var(--bd);box-shadow:5px 5px 0 var(--sh)}
+.builder-groups{display:grid;grid-template-columns:repeat(3,1fr)}
+.builder-group{min-width:0;padding:1.4rem;border-right:var(--bd)}
+.builder-group:last-child{border-right:0}
+.builder-head{display:flex;align-items:center;gap:1rem;margin-bottom:1rem}
+.service-icon{position:relative;flex:none;width:5rem;height:4.2rem;background:var(--bg);border:var(--bd)}
+.service-icon i{position:absolute;width:4px;height:4px}
+.builder-group h3{margin:0;font-weight:600;font-size:1.35rem;line-height:1.2}
+.builder-group > p{margin:0 0 1rem;color:var(--mut);font-size:1.05rem;line-height:1.55}
+.picks{list-style:none;margin:0;padding:0}
+.pick{position:relative;display:block;margin:0 -.5rem;padding:.4rem .5rem;cursor:pointer;transition:background .12s}
+.pick input{position:absolute;width:1px;height:1px;opacity:0}
+.pick span{position:relative;display:block;padding-left:1.9rem;font-size:1.05rem;line-height:1.35;transition:color .12s}
+.pick span::before{content:'';position:absolute;left:0;top:.1rem;width:1.1rem;height:1.1rem;border:3px solid var(--dim);transition:background .12s,border-color .12s,box-shadow .12s}
+.pick:hover{background:rgba(242,201,76,.07)}
+.pick:hover span{color:var(--gold)}
+.pick input:checked + span{color:var(--ink)}
+.pick input:checked + span::before{background:var(--gold);border-color:var(--gold);box-shadow:inset 0 0 0 3px var(--panel)}
+.pick input:focus-visible + span::before{outline:4px solid var(--cyan);outline-offset:2px}
+.builder-tray{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.5rem;padding:1.1rem 1.4rem;border-top:var(--bd);background:var(--bg)}
+.tray-main{flex:1 1 18rem;min-width:0}
+.tray-label{margin:0 0 .5rem;color:var(--cyan);font:400 .62rem var(--px)}
+.tray-label span{margin-left:.6rem;color:var(--gold)}
+.tray-hint{margin:0;color:var(--mut);font-size:1.05rem}
+.tray-items{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:0;padding:0}
+.tray-items li{padding:0 .6rem;background:var(--panel);border:var(--bd);font-size:1rem}
+.tray-actions{display:flex;align-items:center;gap:1.2rem}
+.tray-actions .btn{padding:.8rem 1rem;font-size:.7rem}
+.tray-clear{all:unset;cursor:pointer;color:var(--mut);text-decoration:underline;text-underline-offset:.2em}
+.tray-clear:hover{color:var(--gold)}
 
-/* ===== About ===== */
-.about{display:grid;gap:2.5rem;grid-template-columns:1fr 1fr;align-items:start}
-.about p{margin:0 0 1rem;max-width:30rem}
-.tools{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none;padding:0;margin:1.5rem 0 0}
-.tools li{padding:.15rem .7rem;background:var(--panel)}
-.skill{display:grid;grid-template-columns:9.5rem 1fr;align-items:center;gap:1rem;margin-bottom:.9rem}
+/* ===== About (player profile) ===== */
+.about{display:grid;gap:2.5rem;grid-template-columns:1.1fr 1fr;align-items:start}
+.about-bio p{margin:0 0 1.2rem;max-width:36rem;font-size:1.2rem;line-height:1.6;color:var(--mut)}
+.about .lead{color:var(--ink);font-size:1.3rem;line-height:1.65}
+.about-side{display:grid;gap:1.5rem;min-width:0}
+.about-side .power-up{display:flex;gap:1rem;align-items:flex-start;padding:1.2rem 1.4rem;background:var(--panel);border:var(--bd);border-left:4px solid var(--gold);box-shadow:5px 5px 0 var(--sh)}
+.about-side .power-up::before{content:'';flex:none;width:1rem;height:1rem;margin-top:.3rem;background:linear-gradient(var(--gold),var(--gold)) center/100% 4px no-repeat,linear-gradient(var(--gold),var(--gold)) center/4px 100% no-repeat}
+.about-side .power-up p{margin:0;font-size:1.1rem;line-height:1.55;color:var(--mut)}
+.about-side .power-up b{color:var(--ink)}
+.about .pull{margin:1.6rem 0 0;padding-left:1rem;border-left:4px solid var(--gold);color:var(--gold);font-size:1.2rem;line-height:1.5}
+.sheet{background:var(--panel);border:var(--bd);box-shadow:5px 5px 0 var(--sh);padding:1.4rem}
+.tabs{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.4rem}
+.tab{all:unset;cursor:pointer;font:400 .62rem/1 var(--px);padding:.8rem .9rem;border:var(--bd);background:var(--bg);color:var(--mut);transition:color .12s,border-color .12s}
+.tab:hover{color:var(--gold);border-color:var(--gold)}
+.tab[aria-selected="true"]{background:var(--gold);color:var(--sh);border-color:var(--gold)}
+@keyframes reveal{from{opacity:0;transform:translateY(6px)}}
+.sheet [role="tabpanel"]:not([hidden]) > *{animation:reveal .25s steps(4) both}
+.sheet [role="tabpanel"]:not([hidden]) > :nth-child(2){animation-delay:.06s}
+.sheet [role="tabpanel"]:not([hidden]) > :nth-child(3){animation-delay:.12s}
+.sheet [role="tabpanel"]:not([hidden]) > :nth-child(4){animation-delay:.18s}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none;margin:0;padding:0}
+.chips li{border:var(--bd);background:var(--panel);padding:.1rem .7rem;font-size:1.05rem;cursor:default;transition:color .12s,border-color .12s,transform .12s,box-shadow .12s}
+.chips li:hover{color:var(--gold);border-color:var(--gold);transform:translateY(-2px);box-shadow:3px 3px 0 var(--sh)}
+.skill{display:grid;grid-template-columns:12rem 1fr;align-items:center;gap:1rem;margin-bottom:.9rem}
+.skill > span{transition:color .12s}
+.skill:hover > span{color:var(--gold)}
+.skill small{grid-column:1/-1;margin-top:-.5rem;color:var(--mut);font-size:1.05rem}
 .skill-track{position:relative;width:180px;height:14px;background:repeating-linear-gradient(90deg,#23233F 0 14px,transparent 14px 18px)}
 .skill-track i{position:absolute;left:0;top:0;height:14px;width:calc(var(--v)*18px);background:repeating-linear-gradient(90deg,var(--cyan) 0 14px,transparent 14px 18px)}
+.skill.is-growing .skill-track::after{content:'';position:absolute;top:0;left:calc(var(--v)*18px);width:14px;height:14px;background:var(--gold);animation:blink 1s steps(2) infinite}
+/* Fill animation (enabled by JS): bars grow block by block when they scroll into view or a tab is switched */
+.skills-animate .skill-track i{width:0}
+.skills-animate.is-filled .skill-track i{width:calc(var(--v)*18px);transition:width calc(var(--v)*.07s) steps(var(--v))}
+.about-label{margin:1.8rem 0 .8rem;font:400 .62rem var(--px);color:var(--cyan)}
+.about-bio .chips{margin-bottom:1.6rem}
+.language-list{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none;margin:0;padding:0}
+.language{all:unset;position:relative;display:inline-block;cursor:pointer;border:var(--bd);background:var(--panel);padding:.15rem .8rem;font-size:1.05rem;transition:color .12s,border-color .12s}
+.language:hover,.language:focus-visible{color:var(--gold);border-color:var(--gold)}
+/* The hello bubble opens below the chip, only on hover or keyboard focus (tap on touch screens) */
+.language-level{color:var(--mut);font-family:var(--sans);transition:color .12s}
+.language:hover .language-level,.language:focus-visible .language-level{color:inherit}
+.language-bubble{position:absolute;top:calc(100% + 12px);left:-3px;z-index:3;min-width:11rem;padding:.8rem 1rem;text-align:left;white-space:nowrap;background:var(--sh);border:var(--bd);opacity:0;pointer-events:none;transform:translateY(-6px);transition:opacity .12s,transform .12s steps(3)}
+.language-bubble::before{content:'';position:absolute;top:-9px;left:1.5rem;width:12px;height:12px;background:var(--sh);border-top:3px solid var(--line);border-left:3px solid var(--line);transform:rotate(45deg)}
+.language-bubble b{display:block;font-weight:600;font-size:1.5rem;line-height:1.2;color:var(--gold)}
+.language-bubble small{color:var(--mut);font-size:1.05rem}
+.language:hover .language-bubble,.language:focus-visible .language-bubble,.language.is-open .language-bubble{opacity:1;transform:none}
 
 /* ===== Contact & footer ===== */
-.contact p{max-width:30rem;color:var(--mut);margin:0 0 1.5rem}
+.contact p{max-width:30rem;color:var(--mut);margin:0 0 1.5rem;font-size:1.1rem}
 .copy-email{all:unset;cursor:pointer;display:inline-flex;flex-wrap:wrap;align-items:center;gap:1rem;background:var(--gold);color:var(--sh);border:4px solid var(--sh);box-shadow:6px 6px 0 var(--indigo);padding:1.1rem 1.4rem;font:400 clamp(.7rem,2.4vw,1rem)/1.4 var(--px);transition:transform .1s,box-shadow .1s}
 .copy-email:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--cyan)}
 .copy-email small{background:var(--sh);color:var(--gold);padding:.4rem .6rem;font-size:.6rem;min-width:5.5rem;text-align:center}
+.contact .contact-alt{margin:1.2rem 0 0}
+.contact-alt a{color:var(--gold);text-underline-offset:.2em}
 /* Must stay after the :hover rules above so the pressed state wins */
 .btn:active,.copy-email:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--sh)}
 footer{padding:2rem 0 3rem;background:var(--sh);color:var(--mut);font-size:1.05rem}
@@ -145,48 +234,109 @@ dialog[open]{animation:pop .2s steps(4)}
 @keyframes pop{from{opacity:0;transform:scale(.94)}}
 .case-header{padding:1.5rem 1.75rem 1.1rem}
 .case-header h3{font:400 clamp(1rem,3vw,1.6rem)/1.5 var(--px);margin:0 0 .6rem;color:var(--gold)}
-.case-meta{margin:0;color:var(--mut)}
-.case-cover{background:var(--bg);border-block:var(--bd)}
-.case-cover svg,.case-cover img{display:block;width:100%;aspect-ratio:20/9;max-height:26rem;object-fit:cover}
-.case-body{padding:.25rem 1.75rem 0}
-.case-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:1rem;padding:1.25rem 0}
-.case-facts small{display:block;color:var(--cyan);font:400 .55rem var(--px);margin-bottom:.4rem}
-.case-facts b{font-weight:600}
+.case-meta{margin:0;color:var(--mut);font-size:1.1rem}
+.case-body{padding:.5rem 1.75rem 0}
+.case-section .chips li{background:var(--bg)}
+/* ----- Slideshow ----- */
+/* cqw = width of the slideshow box, so slide sizes ignore the side padding that centres the first and last slide */
+.slideshow{--max-h:min(56vh,34rem);--ratio:1.6;--slide-w:100cqw;position:relative;container-type:inline-size;background:var(--bg);border:var(--bd)}
+.slideshow[data-kind="logo"]{--ratio:1.3333}
+.slideshow[data-kind="website"]{--ratio:1.6}
+.slideshow[data-kind="dashboard"]{--ratio:1.7778}
+.slideshow[data-kind="app"]{--ratio:.4615;--slide-w:30cqw}
+.slides{position:relative;display:flex;gap:1rem;padding:1.4rem calc((100cqw - var(--slide-w)) / 2);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;outline-offset:-4px}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 var(--slide-w);display:grid;place-items:center;margin:0;scroll-snap-align:center;opacity:.35;transform:scale(.92);transition:opacity .2s,transform .2s steps(4)}
+.slide.is-active{opacity:1;transform:none}
+.frame{width:min(100%,calc(var(--max-h) * var(--ratio)));background:var(--panel);border:4px solid var(--ink);box-shadow:6px 6px 0 var(--sh)}
+.frame-screen{aspect-ratio:var(--ratio);overflow:hidden;background:var(--bg)}
+.frame-screen svg,.frame-screen img{display:block;width:100%;height:100%;object-fit:cover}
+.frame-bar{display:flex;align-items:center;gap:.4rem;padding:.4rem .6rem;border-bottom:4px solid var(--ink);background:var(--line)}
+.frame-bar i{width:.6rem;height:.6rem;background:var(--dim)}
+.frame-bar i:first-child{background:var(--gold)}
+.frame-bar span{flex:1;margin-left:.5rem;padding:0 .6rem;background:var(--bg);color:var(--mut);font-size:.85rem;line-height:1.5}
+.frame--monitor{border-width:8px}
+.frame-chin{height:1.1rem;border-top:4px solid var(--ink);background:var(--line)}
+.frame-chin::before{content:'';display:block;width:.5rem;height:.5rem;margin:.3rem auto 0;background:var(--gold)}
+.frame--phone{border-width:6px}
+.frame-notch{width:35%;height:.5rem;margin:0 auto;background:var(--ink)}
+.slide-nav{all:unset;position:absolute;top:50%;z-index:2;width:2.6rem;height:2.6rem;margin-top:-1.3rem;cursor:pointer;background:var(--sh);border:var(--bd);transition:border-color .12s,background .12s}
+.slide-nav::before{content:'';position:absolute;inset:0;width:.9rem;height:.9rem;margin:auto;background:var(--ink);clip-path:polygon(100% 0,0 50%,100% 100%)}
+.slide-nav--prev{left:.6rem}
+.slide-nav--next{right:.6rem}
+.slide-nav--next::before{clip-path:polygon(0 0,100% 50%,0 100%)}
+.slide-nav:hover{border-color:var(--gold);background:var(--panel)}
+.slide-nav:hover::before{background:var(--gold)}
+.slide-info{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:1rem 2rem;padding:1.2rem 0 .6rem}
+.slide-text{flex:1 1 20rem;min-width:0}
+.slide-title{margin:0 0 .3rem;font-weight:600;font-size:1.5rem;line-height:1.2;color:var(--ink)}
+.slide-caption{max-width:34rem;margin:0;color:var(--mut);font-size:1.1rem;line-height:1.5}
+.slide-controls{display:flex;align-items:center;gap:1rem;color:var(--mut)}
+.slide-counter{color:var(--cyan);font:400 .62rem var(--px)}
+.slide-dots{display:flex;gap:.5rem}
+.slide-dot{all:unset;position:relative;width:.9rem;height:.9rem;cursor:pointer;background:var(--dim);transition:background .12s}
+.slide-dot::before{content:'';position:absolute;inset:-.5rem}
+.slide-dot:hover{background:var(--mut)}
+.slide-dot[aria-current="true"]{background:var(--gold)}
+.slide-hint{font-size:.95rem}
+@media (hover:none){.slide-hint{display:none}}
+.case-details{margin-top:.8rem}
 .case-section{display:grid;grid-template-columns:9rem 1fr;gap:.5rem 2rem;padding:1.4rem 0;border-top:4px dashed var(--line)}
 .case-section h4{margin:0;font:400 .7rem/1.6 var(--px);color:var(--cyan)}
-.case-section p{margin:0;font-size:1.25rem;line-height:1.55;max-width:42rem}
-.metrics{display:flex;flex-wrap:wrap;gap:1.5rem 2.5rem;margin-top:1.2rem}
-.metrics b{display:block;font:400 1.7rem/1.2 var(--px);color:var(--gold)}
-.metrics span{color:var(--mut);font-size:1.05rem}
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem}
-.gallery img,.image-placeholder{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border:var(--bd)}
-.image-placeholder{display:grid;place-items:center;text-align:center;border:4px dashed var(--dim);background:var(--bg);color:var(--mut);font-size:1.05rem;line-height:1.4}
+.case-section p{margin:0;max-width:40rem;color:var(--mut);font-size:1.15rem;line-height:1.55}
 .case-footer{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.25rem 1.75rem 1.5rem}
 .case-nav{display:flex;align-items:center;gap:.8rem;color:var(--mut)}
 .case-footer button{all:unset;cursor:pointer;font:400 .62rem/1 var(--px);padding:.8rem .9rem;border:var(--bd);background:var(--bg);color:var(--ink)}
 .case-footer button:hover,.case-footer .case-close{background:var(--gold);color:var(--sh)}
 
 /* ===== Focus ring for controls that use `all:unset` ===== */
-:is(.level-node,.level-open,.copy-email,.case-footer button):focus-visible{outline:4px solid var(--cyan);outline-offset:3px}
+:is(.showcase-node,.showcase-detail,.copy-email,.case-footer button,.tab,.language,.tray-clear,.slide-nav,.slide-dot):focus-visible{outline:4px solid var(--cyan);outline-offset:3px}
 .copy-email:focus-visible{outline-offset:4px}
 
-/* ===== 3D star that follows the mouse ===== */
-#star-3d{position:fixed;top:0;left:0;width:96px;height:96px;z-index:45;pointer-events:none;image-rendering:pixelated;opacity:0;transition:opacity .2s;will-change:transform}
-#star-3d.is-visible{opacity:1}
-@media (hover:none){#star-3d{display:none}}
+/* ===== Tile cursor: snaps to a grid, locks onto links and buttons ===== */
+#cursor-frame{
+  --cursor-color:var(--gold);--arm:6px;--thick:3px;
+  position:fixed;top:0;left:0;width:16px;height:16px;z-index:45;pointer-events:none;opacity:0;
+  background:
+    linear-gradient(var(--cursor-color),var(--cursor-color)) top left/var(--arm) var(--thick) no-repeat,
+    linear-gradient(var(--cursor-color),var(--cursor-color)) top left/var(--thick) var(--arm) no-repeat,
+    linear-gradient(var(--cursor-color),var(--cursor-color)) top right/var(--arm) var(--thick) no-repeat,
+    linear-gradient(var(--cursor-color),var(--cursor-color)) top right/var(--thick) var(--arm) no-repeat,
+    linear-gradient(var(--cursor-color),var(--cursor-color)) bottom left/var(--arm) var(--thick) no-repeat,
+    linear-gradient(var(--cursor-color),var(--cursor-color)) bottom left/var(--thick) var(--arm) no-repeat,
+    linear-gradient(var(--cursor-color),var(--cursor-color)) bottom right/var(--arm) var(--thick) no-repeat,
+    linear-gradient(var(--cursor-color),var(--cursor-color)) bottom right/var(--thick) var(--arm) no-repeat;
+  transition:opacity .15s,transform .1s steps(3),width .12s steps(3),height .12s steps(3);
+}
+#cursor-frame.is-visible{opacity:1}
+#cursor-frame.is-locked{--cursor-color:var(--cyan)}
+@media (hover:none){#cursor-frame{display:none}}
+
+/* ===== Scroll reveal (subtle, stepped to match the pixel style) ===== */
+@keyframes reveal-in{from{opacity:0;transform:translateY(14px)}}
+.js-reveal [data-reveal]:not(.is-visible){opacity:0}
+.js-reveal [data-reveal].is-visible{animation:reveal-in .45s steps(6) backwards;animation-delay:var(--reveal-delay,0s)}
 
 /* ===== Responsive ===== */
 @media (max-width:56rem){
   .about,.hero-layout{grid-template-columns:1fr}
+  .builder-groups{grid-template-columns:1fr}
+  .builder-group{border-right:0;border-bottom:var(--bd)}
+  .builder-group:last-child{border-bottom:0}
 }
 @media (max-width:48rem){
-  .level-detail{grid-template-columns:1fr;gap:.8rem}
-  .level-thumb{border-right:0;border-bottom:var(--bd)}
-  .level-thumb svg,.level-thumb img{aspect-ratio:20/7}
-  .level-info{padding:0 1rem}
-  .level-open{margin:0 1rem 1rem;text-align:center}
-  .job{grid-template-columns:1fr;gap:.8rem}
-  .case-section,.gallery{grid-template-columns:1fr}
+  .showcase-detail{grid-template-columns:1fr}
+  .showcase-thumb{border-right:0;border-bottom:var(--bd)}
+  .showcase-thumb svg,.showcase-thumb img{aspect-ratio:20/7}
+  .showcase-info{padding:1.1rem}
+  .showcase-info b{font-size:1.6rem}
+  .showcase-cta{align-self:stretch;text-align:center}
+  .job{--marker-top:.3rem;grid-template-columns:2rem 1fr;grid-template-areas:'marker dates' 'marker body';padding-left:.8rem;padding-right:.8rem}
+  .job-dates{padding-top:0;margin-bottom:.3rem}
+  .case-section{grid-template-columns:1fr}
+  .slideshow[data-kind="app"]{--slide-w:62cqw}
+  .slides{gap:.6rem;padding-top:1rem;padding-bottom:1rem}
+  .slide-nav{width:2.2rem;height:2.2rem;margin-top:-1.1rem}
   .case-header,.case-body,.case-footer{padding-left:1.1rem;padding-right:1.1rem}
 }
 @media (max-width:40rem){
@@ -194,7 +344,11 @@ dialog[open]{animation:pop .2s steps(4)}
   section{padding:3rem 0}
   .header-row nav{order:3;width:100%;justify-content:space-between;font-size:1rem}
   .hero-actions .btn{flex:1;justify-content:center}
+  .sheet{padding:1.1rem}
+  .builder-group{padding:1.1rem}
+  .builder-tray{padding:1rem 1.1rem}
   .skill{grid-template-columns:1fr;gap:.3rem}
+  .skill small{margin-top:0}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -204,9 +358,9 @@ dialog[open]{animation:pop .2s steps(4)}
 <body>
 <header>
   <div class="wrap header-row">
-    <a class="logo" href="#top">YOUR<span>NAME</span></a>
-    <nav>
-      <a href="#work">Work</a><a href="#experience">Experience</a><a href="#process">Process</a><a href="#about">About</a><a href="#contact">Contact</a>
+    <a class="logo" href="#top" aria-label="Back to top"><span class="logo-mark" aria-hidden="true"><i></i></span></a>
+    <nav aria-label="Main">
+      <a href="#about">About</a><a href="#experience">Experience</a><a href="#work">Work</a><a href="#services">Services</a><a href="#contact">Contact</a>
     </nav>
   </div>
 </header>
@@ -217,7 +371,7 @@ dialog[open]{animation:pop .2s steps(4)}
     <div class="wrap hero-layout">
       <div>
         <h1>UI/UX designer who makes products <span>fun</span> to use</h1>
-        <p>Hi, I’m Your Name. Move your mouse across this screen to light up the pixels, then pick a project below.</p>
+        <p>Hi, I’m Your Name, a UI/UX, branding and graphic designer. Move your mouse across this screen to light up the pixels, then pick a project below.</p>
         <div class="hero-actions">
           <a class="btn btn--primary" href="#work">View projects</a>
           <a class="btn btn--light" href="#contact">Say hello</a>
@@ -230,151 +384,214 @@ dialog[open]{animation:pop .2s steps(4)}
     </div>
   </div>
 
-  <section id="work"><div class="wrap">
-    <h2>Level select</h2>
-    <div class="level-scroller">
-      <div class="level-track" id="level-track" role="group" aria-label="Project levels">
-        <span class="level-player" id="player" aria-hidden="true"></span>
+  <section id="about" aria-labelledby="about-title"><div class="wrap">
+    <h2 id="about-title">Player profile</h2>
+    <div class="about">
+      <div class="about-bio">
+        <p class="lead">I’m a multidisciplinary designer with a background in [your background]. I like solving problems, overthinking tiny details and making things easier to use (and hopefully nicer to look at). I focus on creating thoughtful, intuitive digital experiences where every detail has a purpose — from clear messaging to seamless interactions.</p>
+        <h3 class="about-label">Software &amp; Tools</h3>
+        <ul class="chips"><li>Figma</li><li>Adobe Photoshop</li><li>Adobe Illustrator</li><li>Adobe After Effects</li><li>Visual Studio Code</li><li>AI-powered Tools</li></ul>
+        <div class="languages">
+          <h3 class="about-label">Languages</h3>
+          <ul class="language-list">
+            <li><button type="button" class="language" aria-label="Albanian (native), hello is Përshëndetje!">Albanian <span class="language-level">(native)</span><span class="language-bubble" aria-hidden="true"><b>Përshëndetje!</b><small>Albanian</small></span></button></li>
+            <li><button type="button" class="language" aria-label="English (fluent), hello is Hello!">English <span class="language-level">(fluent)</span><span class="language-bubble" aria-hidden="true"><b>Hello!</b><small>English</small></span></button></li>
+            <li><button type="button" class="language" aria-label="Italian (intermediate), hello is Ciao!">Italian <span class="language-level">(intermediate)</span><span class="language-bubble" aria-hidden="true"><b>Ciao!</b><small>Italian</small></span></button></li>
+          </ul>
+        </div>
       </div>
-    </div>
-    <div class="level-detail">
-      <span class="level-thumb" id="level-thumb"></span>
-      <div class="level-info">
-        <small id="level-label"></small>
-        <b id="level-title"></b>
-        <span id="level-meta"></span>
-        <p id="level-summary"></p>
+      <div class="about-side">
+        <div class="sheet" id="profile-sheet">
+          <div class="tabs" id="profile-tabs" role="tablist" aria-label="Skills">
+            <button type="button" class="tab" role="tab" id="tab-core" aria-controls="panel-core" aria-selected="true">Core skills</button>
+            <button type="button" class="tab" role="tab" id="tab-growing" aria-controls="panel-growing" aria-selected="false" tabindex="-1">Leveling up</button>
+          </div>
+          <!-- Skill levels are out of 10 -->
+          <div role="tabpanel" id="panel-core" aria-labelledby="tab-core">
+            <div class="skill"><span>Research</span><div class="skill-track" style="--v:9" role="img" aria-label="Research: 9 out of 10"><i></i></div></div>
+            <div class="skill"><span>Wireframing</span><div class="skill-track" style="--v:10" role="img" aria-label="Wireframing: 10 out of 10"><i></i></div></div>
+            <div class="skill"><span>Prototyping</span><div class="skill-track" style="--v:9" role="img" aria-label="Prototyping: 9 out of 10"><i></i></div></div>
+            <div class="skill"><span>Design systems</span><div class="skill-track" style="--v:8" role="img" aria-label="Design systems: 8 out of 10"><i></i></div></div>
+            <div class="skill"><span>HTML and CSS</span><div class="skill-track" style="--v:6" role="img" aria-label="HTML and CSS: 6 out of 10"><i></i></div></div>
+            <div class="skill"><span>Project Coordination</span><div class="skill-track" style="--v:8" role="img" aria-label="Project Coordination: 8 out of 10"><i></i></div></div>
+          </div>
+          <div role="tabpanel" id="panel-growing" aria-labelledby="tab-growing" hidden>
+            <div class="skill is-growing"><span>Vibe Coding</span><div class="skill-track" style="--v:4" role="img" aria-label="Vibe Coding: learning, 4 out of 10 so far"><i></i></div><small>Combining my design and computer science background to experiment with AI-assisted coding, bringing design concepts to life through interactive experiences and building beyond the design canvas.</small></div>
+            <div class="skill is-growing"><span>AI</span><div class="skill-track" style="--v:3" role="img" aria-label="AI: learning, 3 out of 10 so far"><i></i></div><small>Finding new ways to bring AI into my creative process and everyday workflows.</small></div>
+            <p class="pull">Basically, just trying to unlock a few more levels.</p>
+          </div>
+        </div>
+        <div class="power-up">
+          <p><b>Power-up included: project coordination.</b> Connecting art direction, development, and ideas to create clarity and alignment throughout the process.</p>
+        </div>
       </div>
-      <button type="button" class="level-open" id="level-open">Open case file</button>
     </div>
   </div></section>
 
-  <section id="experience"><div class="wrap">
-    <h2>Quest log</h2>
+  <section id="experience" aria-labelledby="experience-title"><div class="wrap">
+    <h2 id="experience-title">Level select</h2>
     <ol class="experience-list">
       <li class="job is-current">
-        <div class="job-dates"><b>Jan 2024 – Present</b><span>2 yrs 11 mos</span></div>
+        <span class="job-dates">Jan 2024 – Present</span>
+        <span class="job-marker" aria-hidden="true"></span>
         <div class="job-body">
-          <div class="job-badge" aria-hidden="true">HS</div>
-          <div>
-            <h3>UI/UX Designer</h3>
-            <p class="job-company">Helius Systems · Full-time</p>
-            <ul class="job-skills"><li>Adobe Illustrator</li><li>Adobe InDesign</li><li>+24 skills</li></ul>
-          </div>
+          <h3>UI/UX Designer <span class="job-at">@Helius Systems</span></h3>
+          <p class="job-duties">Designing interfaces and user flows for software products, from research and wireframes to prototypes and developer handoff, in close collaboration with developers.</p>
         </div>
       </li>
       <li class="job is-current">
-        <div class="job-dates"><b>Feb 2018 – Present</b><span>8 yrs 10 mos</span></div>
+        <span class="job-dates">Feb 2018 – Present</span>
+        <span class="job-marker" aria-hidden="true"></span>
         <div class="job-body">
-          <div class="job-badge" aria-hidden="true">FL</div>
-          <div>
-            <h3>Designer</h3>
-            <p class="job-company">Freelance</p>
-            <ul class="job-skills"><li>Conceptualizer</li><li>Design Thinking</li><li>+18 skills</li></ul>
-          </div>
+          <h3>Designer <span class="job-at">@Freelance</span></h3>
+          <p class="job-duties">Designing websites, interfaces and brand visuals for clients, from the first idea and concept to final delivery.</p>
         </div>
       </li>
       <li class="job">
-        <div class="job-dates"><b>Oct 2022 – Jan 2024</b><span>1 yr 4 mos</span></div>
+        <span class="job-dates">Oct 2022 – Jan 2024</span>
+        <span class="job-marker" aria-hidden="true"></span>
         <div class="job-body">
-          <div class="job-badge" aria-hidden="true">AG</div>
-          <div>
-            <h3>UI/UX Designer</h3>
-            <p class="job-company">Arkevo Group · Full-time</p>
-            <ul class="job-skills"><li>Conceptualizer</li><li>Design Thinking</li><li>+19 skills</li></ul>
-          </div>
+          <h3>UI/UX Designer <span class="job-at">@Arkevo Group</span></h3>
+          <p class="job-duties">Created user flows, wireframes and high-fidelity interfaces, and prepared design files for development.</p>
         </div>
       </li>
       <li class="job">
-        <div class="job-dates"><b>Jan 2022 – Oct 2022</b><span>10 mos</span></div>
+        <span class="job-dates">Jan 2022 – Oct 2022</span>
+        <span class="job-marker" aria-hidden="true"></span>
         <div class="job-body">
-          <div class="job-badge" aria-hidden="true">KA</div>
-          <div>
-            <h3>UI/UX &amp; Graphic Designer</h3>
-            <p class="job-company">Karrota · Full-time</p>
-            <ul class="job-skills"><li>Conceptualizer</li><li>Design Thinking</li><li>+17 skills</li></ul>
-          </div>
+          <h3>UI/UX &amp; Graphic Designer <span class="job-at">@Karrota</span></h3>
+          <p class="job-duties">Designed digital product interfaces together with graphic assets, keeping the visual style consistent across product and marketing.</p>
         </div>
       </li>
       <li class="job">
-        <div class="job-dates"><b>Jul 2020 – Jan 2022</b><span>1 yr 7 mos</span></div>
+        <span class="job-dates">Jul 2020 – Jan 2022</span>
+        <span class="job-marker" aria-hidden="true"></span>
         <div class="job-body">
-          <div class="job-badge" aria-hidden="true">FB</div>
-          <div>
-            <h3>UI/UX &amp; Graphic Designer</h3>
-            <p class="job-company">Flex Business Solutions · Full-time</p>
-            <ul class="job-skills"><li>Conceptualizer</li><li>Design Thinking</li><li>+15 skills</li></ul>
-          </div>
+          <h3>UI/UX &amp; Graphic Designer <span class="job-at">@Flex Business Solutions</span></h3>
+          <p class="job-duties">Designed interfaces and marketing visuals for business solutions, taking work from concept to final files.</p>
         </div>
       </li>
       <li class="job">
-        <div class="job-dates"><b>Oct 2018 – Jul 2020</b><span>1 yr 10 mos</span></div>
+        <span class="job-dates">Oct 2018 – Jul 2020</span>
+        <span class="job-marker" aria-hidden="true"></span>
         <div class="job-body">
-          <div class="job-badge" aria-hidden="true">SP</div>
-          <div>
-            <h3>Graphic Designer</h3>
-            <p class="job-company">Spontan</p>
-            <ul class="job-skills"><li>Conceptualizer</li><li>Design Thinking</li><li>+10 skills</li></ul>
-          </div>
+          <h3>Graphic Designer <span class="job-at">@Spontan</span></h3>
+          <p class="job-duties">Created graphic design for brand and marketing materials, including social media and print layouts.</p>
         </div>
       </li>
     </ol>
   </div></section>
 
-  <section id="process"><div class="wrap">
-    <h2>How I play</h2>
-    <ol class="steps">
-      <li><b>Investigate</b><span>Interviews, analytics and a clear problem statement.</span></li>
-      <li><b>Explore</b><span>Flows and wireframes to test ideas fast.</span></li>
-      <li><b>Design</b><span>High-fidelity UI on a reusable component system.</span></li>
-      <li><b>Test</b><span>Usability sessions, then fixes before launch.</span></li>
-      <li><b>Hand off</b><span>Specs and support until developers ship it.</span></li>
-    </ol>
-  </div></section>
-
-  <section id="about"><div class="wrap">
-    <h2>Player profile</h2>
-    <div class="about">
-      <div>
-        <p>I’m a designer with a background in [your background]. I care about small decisions, like a clear error message or a button that says exactly what it does.</p>
-        <p>I work from research through to developer handoff.</p>
-        <ul class="tools"><li>Figma</li><li>Prototyping</li><li>Usability testing</li><li>Design systems</li></ul>
+  <section id="work" aria-labelledby="work-title"><div class="wrap">
+    <h2 id="work-title">Showcase</h2>
+    <div class="showcase-scroller">
+      <div class="showcase-track" id="showcase-track" role="group" aria-label="Projects">
+        <span class="showcase-player" id="player" aria-hidden="true"></span>
       </div>
-      <div>
-        <!-- Skill levels are out of 10 -->
-        <div class="skill"><span>Research</span><div class="skill-track" role="img" aria-label="Research: 9 out of 10"><i style="--v:9"></i></div></div>
-        <div class="skill"><span>Wireframing</span><div class="skill-track" role="img" aria-label="Wireframing: 10 out of 10"><i style="--v:10"></i></div></div>
-        <div class="skill"><span>Prototyping</span><div class="skill-track" role="img" aria-label="Prototyping: 9 out of 10"><i style="--v:9"></i></div></div>
-        <div class="skill"><span>Design systems</span><div class="skill-track" role="img" aria-label="Design systems: 8 out of 10"><i style="--v:8"></i></div></div>
-        <div class="skill"><span>Accessibility</span><div class="skill-track" role="img" aria-label="Accessibility: 8 out of 10"><i style="--v:8"></i></div></div>
-        <div class="skill"><span>HTML and CSS</span><div class="skill-track" role="img" aria-label="HTML and CSS: 6 out of 10"><i style="--v:6"></i></div></div>
+    </div>
+    <button type="button" class="showcase-detail" id="showcase-open">
+      <span class="showcase-thumb" id="showcase-thumb"></span>
+      <span class="showcase-info">
+        <small id="showcase-label"></small>
+        <b id="showcase-title"></b>
+        <span class="showcase-meta" id="showcase-meta"></span>
+        <span class="showcase-summary" id="showcase-summary"></span>
+        <span class="showcase-cta">Open case file</span>
+      </span>
+    </button>
+  </div></section>
+
+  <section id="services" aria-labelledby="services-title"><div class="wrap">
+    <h2 class="tight" id="services-title">Build your project</h2>
+    <p class="services-intro">Tick what you need and send me the list. No commitment, it’s just a good place to start.</p>
+    <div class="builder">
+      <div class="terminal-bar"><i></i><i></i><i></i><span>project.exe</span></div>
+      <div class="builder-groups">
+        <div class="builder-group" role="group" aria-labelledby="group-ui-title">
+          <div class="builder-head"><div class="service-icon" aria-hidden="true"><i data-icon="ui"></i></div><h3 id="group-ui-title">UI/UX &amp; Digital Design</h3></div>
+          <p>Websites, landing pages and dashboards that are clear to use and built to convert visitors into customers.</p>
+          <ul class="picks">
+            <li><label class="pick"><input type="checkbox" value="Website and landing page design"><span>Website and landing page design</span></label></li>
+            <li><label class="pick"><input type="checkbox" value="SaaS and dashboard interfaces"><span>SaaS and dashboard interfaces</span></label></li>
+            <li><label class="pick"><input type="checkbox" value="Wireframes and prototypes"><span>Wireframes and prototypes</span></label></li>
+            <li><label class="pick"><input type="checkbox" value="Responsive design"><span>Responsive design</span></label></li>
+            <li><label class="pick"><input type="checkbox" value="Design systems"><span>Design systems</span></label></li>
+          </ul>
+        </div>
+        <div class="builder-group" role="group" aria-labelledby="group-brand-title">
+          <div class="builder-head"><div class="service-icon" aria-hidden="true"><i data-icon="brand"></i></div><h3 id="group-brand-title">Branding &amp; Visual Identity</h3></div>
+          <p>A consistent, memorable brand that makes a strong first impression everywhere your customers see it.</p>
+          <ul class="picks">
+            <li><label class="pick"><input type="checkbox" value="Logo and identity design"><span>Logo and identity design</span></label></li>
+            <li><label class="pick"><input type="checkbox" value="Brand guidelines"><span>Brand guidelines</span></label></li>
+            <li><label class="pick"><input type="checkbox" value="Typography and color systems"><span>Typography and color systems</span></label></li>
+            <li><label class="pick"><input type="checkbox" value="Visual direction"><span>Visual direction</span></label></li>
+            <li><label class="pick"><input type="checkbox" value="Brand applications"><span>Brand applications</span></label></li>
+          </ul>
+        </div>
+        <div class="builder-group" role="group" aria-labelledby="group-graphic-title">
+          <div class="builder-head"><div class="service-icon" aria-hidden="true"><i data-icon="graphic"></i></div><h3 id="group-graphic-title">Graphic &amp; Creative Design</h3></div>
+          <p>Marketing and communication visuals that get your message across clearly and look professional.</p>
+          <ul class="picks">
+            <li><label class="pick"><input type="checkbox" value="Social media design"><span>Social media design</span></label></li>
+            <li><label class="pick"><input type="checkbox" value="Marketing materials"><span>Marketing materials</span></label></li>
+            <li><label class="pick"><input type="checkbox" value="Presentations"><span>Presentations</span></label></li>
+            <li><label class="pick"><input type="checkbox" value="Editorial and print design"><span>Editorial and print design</span></label></li>
+          </ul>
+        </div>
+      </div>
+      <div class="builder-tray">
+        <div class="tray-main">
+          <p class="tray-label">Your project <span id="tray-count" aria-live="polite"></span></p>
+          <p class="tray-hint" id="tray-hint">Nothing selected yet. Tick what you need above and the list will appear here.</p>
+          <ul class="tray-items" id="tray-items"></ul>
+        </div>
+        <div class="tray-actions" id="tray-actions" hidden>
+          <button type="button" class="tray-clear" id="tray-clear">Clear</button>
+          <a class="btn btn--primary" id="tray-send" href="#contact">Email me this list</a>
+        </div>
       </div>
     </div>
   </div></section>
 
-  <section id="contact"><div class="wrap contact">
-    <h2>Continue?</h2>
-    <p>Have a project in mind? Press the button to copy my email.</p>
+  <section id="contact" aria-labelledby="contact-title"><div class="wrap contact">
+    <h2 id="contact-title">Not sure where to start?</h2>
+    <p>Tell me about your idea, your goals or the problem you’re trying to solve, and we’ll work out the next step together. Press the button to copy my email, or write to me directly.</p>
     <button class="copy-email" id="copy-email" type="button" aria-label="Copy email address">
       <span>hello@example.com</span><small id="copy-status" aria-live="polite">COPY</small>
     </button>
+    <p class="contact-alt"><a href="mailto:hello@example.com">Write to me directly</a></p>
   </div></section>
 </main>
 
 <footer><div class="wrap">© 2026 Your Name. Thanks for playing.</div></footer>
 
-<canvas id="star-3d" width="48" height="48" aria-hidden="true"></canvas>
+<div id="cursor-frame" aria-hidden="true"></div>
 
 <dialog id="case-dialog" aria-labelledby="case-title">
   <div class="case-header"><h3 id="case-title"></h3><p class="case-meta" id="case-meta"></p></div>
-  <div class="case-cover" id="case-cover"></div>
   <div class="case-body">
-    <div class="case-facts" id="case-facts"></div>
-    <div class="case-section"><h4>Challenge</h4><p id="case-challenge"></p></div>
-    <div class="case-section"><h4>My role</h4><p id="case-role"></p></div>
-    <div class="case-section"><h4>Approach</h4><p id="case-approach"></p></div>
-    <div class="case-section"><h4>Outcome</h4><div><p id="case-outcome"></p><div class="metrics" id="case-metrics"></div></div></div>
-    <div class="case-section"><h4>Gallery</h4><div class="gallery" id="case-gallery"></div></div>
+    <div class="slideshow" id="slideshow" data-kind="logo">
+      <div class="slides" id="slides" tabindex="0" role="region" aria-roledescription="carousel"></div>
+      <button type="button" class="slide-nav slide-nav--prev" id="slide-prev" aria-label="Previous slide"></button>
+      <button type="button" class="slide-nav slide-nav--next" id="slide-next" aria-label="Next slide"></button>
+    </div>
+    <div class="slide-info">
+      <div class="slide-text" aria-live="polite">
+        <p class="slide-title" id="slide-title"></p>
+        <p class="slide-caption" id="slide-caption"></p>
+      </div>
+      <div class="slide-controls">
+        <span class="slide-counter" id="slide-counter"></span>
+        <div class="slide-dots" id="slide-dots"></div>
+        <span class="slide-hint">Use ← → or swipe</span>
+      </div>
+    </div>
+    <div class="case-details">
+      <div class="case-section"><h4>About</h4><p id="case-about"></p></div>
+      <div class="case-section"><h4>Includes</h4><ul class="chips" id="case-includes"></ul></div>
+      <div class="case-section"><h4>Tools</h4><p id="case-tools"></p></div>
+    </div>
   </div>
   <div class="case-footer">
     <div class="case-nav">
@@ -393,86 +610,119 @@ dialog[open]{animation:pop .2s steps(4)}
   /* ==========================================================================
      Content
      ========================================================================== */
+  /* Showcase: four collections. Each opens a slideshow; `kind` picks the device frame
+     (logo = brand board, website = browser, dashboard = monitor, app = phones). */
   const PROJECTS = [
     {
-      title: 'Fintech app onboarding', platform: 'Mobile', year: 2026,
-      challenge: 'Nearly half of new users quit during identity checks.',
-      role: 'Lead designer: research, flows, UI and prototype testing.',
-      outcome: 'Three short steps replaced one long form, and sign-up completion rose 31%.',
-      duration: '10 weeks', tools: 'Figma, Maze, Amplitude',
-      approach: 'Mapped where users dropped off, tested three flows with 12 people, and cut the form into three short steps with clear progress.',
-      metrics: [['31%', 'higher sign-up completion'], ['3', 'steps instead of one long form']],
+      kind: 'logo', title: 'Logofolio', label: 'Branding & identity',
+      summary: 'Logos and visual identities, on their own and in use.',
+      about: 'A selection of logo marks, wordmarks and identity systems, shown on their own, in color and in real applications.',
+      includes: ['Logo design', 'Visual identity', 'Brand guidelines', 'Brand applications'],
+      tools: 'Adobe Illustrator, Adobe Photoshop, Figma',
+      slides: [
+        { title: 'Primary logo', caption: 'The main mark and wordmark, designed to work at any size.' },
+        { title: 'Logo variations', caption: 'Light, dark and color versions for every background.' },
+        { title: 'Color and typography', caption: 'The palette and type that hold the identity together.' },
+        { title: 'Brand in use', caption: 'The identity applied to cards, stationery and social.' },
+      ],
     },
     {
-      title: 'Clinic booking dashboard', platform: 'Web', year: 2025,
-      challenge: 'Front-desk staff needed six clicks to move one appointment.',
-      role: 'UX and UI designer, with shadowing sessions at two clinics.',
-      outcome: 'Rebooking now takes two clicks, and training time dropped from a day to an hour.',
-      duration: '8 weeks', tools: 'Figma, FigJam, Hotjar',
-      approach: 'Shadowed staff at two clinics, mapped every rebooking path, then prototyped drag-and-drop scheduling and tested it with front-desk teams.',
-      metrics: [['2', 'clicks to rebook'], ['1 hr', 'training time, down from a day']],
+      kind: 'website', title: 'Websites', label: 'Web design',
+      summary: 'Websites and landing pages that are clear and built to convert.',
+      about: 'Websites and landing pages designed around one goal: helping visitors understand the offer and take the next step.',
+      includes: ['Website design', 'Landing pages', 'Responsive design', 'Design systems'],
+      tools: 'Figma, Prototyping, HTML and CSS',
+      slides: [
+        { title: 'Home page', caption: 'A clear first screen: what it is, who it is for and what to do next.' },
+        { title: 'Services page', caption: 'Offers laid out so they can be scanned in seconds.' },
+        { title: 'Landing page', caption: 'One focused page with a single call to action.' },
+        { title: 'Contact page', caption: 'A short form and the details people look for.' },
+      ],
     },
     {
-      title: 'Travel planner redesign', platform: 'Web and mobile', year: 2025,
-      challenge: 'Groups planned trips in chat threads and lost track of options.',
-      role: 'Product designer, from concept to design system.',
-      outcome: 'Shared boards with voting launched, and repeat trips grew 22%.',
-      duration: '12 weeks', tools: 'Figma, Notion, Useberry',
-      approach: 'Interviewed travel groups, found that options got lost in chat, and designed shared boards where everyone can compare and vote.',
-      metrics: [['22%', 'more repeat trips'], ['4.6/5', 'usability rating']],
+      kind: 'dashboard', title: 'Dashboards', label: 'Product & data interfaces',
+      summary: 'Dashboards and SaaS interfaces that make complex data easy to read.',
+      about: 'Dashboard and SaaS interfaces where the important numbers come first and the details are one click away.',
+      includes: ['Dashboard interfaces', 'Data visualization', 'Wireframes and prototypes', 'Design systems'],
+      tools: 'Figma, Prototyping',
+      slides: [
+        { title: 'Overview', caption: 'Key numbers and trends at a glance.' },
+        { title: 'Analytics', caption: 'Charts that show change over time without noise.' },
+        { title: 'Data tables', caption: 'Dense information that stays easy to scan.' },
+        { title: 'Workflow board', caption: 'Tasks and statuses organized by stage.' },
+      ],
     },
     {
-      title: 'Smart home control app', platform: 'Mobile', year: 2025,
-      challenge: 'Controls for 30 devices lived in separate, inconsistent screens.',
-      role: 'Lead designer, information architecture and UI.',
-      outcome: 'Rooms and scenes now sit on one home screen, and support tickets fell 40%.',
-      duration: '9 weeks', tools: 'Figma, ProtoPie, Lookback',
-      approach: 'Sorted 30 devices into rooms and scenes, then tested one home screen against the old separate tabs.',
-      metrics: [['40%', 'fewer support tickets'], ['1', 'home screen for every device']],
+      kind: 'app', title: 'Mobile apps', label: 'App design',
+      summary: 'Mobile app interfaces and flows that feel natural in the hand.',
+      about: 'Mobile interfaces and user flows designed for one-handed use, from the first onboarding screen to everyday tasks.',
+      includes: ['App UI design', 'User flows', 'Prototyping', 'Usability testing'],
+      tools: 'Figma, Prototyping',
+      slides: [
+        { title: 'Onboarding', caption: 'A short, friendly start that explains the value fast.' },
+        { title: 'Home', caption: 'Everything people need most, within thumb reach.' },
+        { title: 'Detail screen', caption: 'One clear action per screen.' },
+        { title: 'Profile and settings', caption: 'Control and personalization without clutter.' },
+      ],
     },
     {
-      title: 'Learning platform for teens', platform: 'Web', year: 2024,
-      challenge: 'Lessons felt like homework, so students left after one session.',
-      role: 'UX researcher and designer, with weekly student tests.',
-      outcome: 'Short missions and clear progress lifted week-two retention from 18% to 41%.',
-      duration: '14 weeks', tools: 'Figma, Miro, Dovetail',
-      approach: 'Ran weekly sessions with students, replaced long lessons with short missions and made progress visible at every step.',
-      metrics: [['41%', 'week-two retention, up from 18%'], ['5 min', 'average mission length']],
+      kind: 'system', title: 'Design systems', label: 'UI & component libraries',
+      summary: 'Component libraries and style guides that keep products consistent.',
+      about: 'Design systems that bring components, color, type and spacing together, so teams can design and build faster and stay consistent.',
+      includes: ['Design systems', 'Typography and color systems', 'Component libraries', 'Documentation'],
+      tools: 'Figma',
+      slides: [
+        { title: 'Components', caption: 'Buttons, inputs and cards built once and reused everywhere.' },
+        { title: 'Color and type', caption: 'A palette and type scale that keep every screen consistent.' },
+        { title: 'Spacing and grid', caption: 'A shared grid and spacing scale for predictable layouts.' },
+        { title: 'Documentation', caption: 'Clear usage guidelines so teams know what to use and when.' },
+      ],
     },
     {
-      title: 'Design system for a retailer', platform: 'Web and mobile', year: 2024,
-      challenge: 'Five teams shipped five versions of the same button.',
-      role: 'Design system designer: tokens, components and documentation.',
-      outcome: '180 components shipped and new pages now take days instead of weeks.',
-      duration: '16 weeks', tools: 'Figma, Storybook, Tokens Studio',
-      approach: 'Audited every component across five teams, merged duplicates, and documented each one with usage rules and code.',
-      metrics: [['180', 'components shipped'], ['Days', 'not weeks, to build a new page']],
+      kind: 'wire', title: 'Wireframes & prototypes', label: 'UX flows & prototypes',
+      summary: 'From first sketches to clickable prototypes that test ideas early.',
+      about: 'Wireframes, user flows and clickable prototypes that turn ideas into something people can test before anything is built.',
+      includes: ['Wireframes and prototypes', 'User flows', 'Usability testing', 'Developer handoff'],
+      tools: 'Figma, Prototyping',
+      slides: [
+        { title: 'Low-fidelity wireframes', caption: 'Quick layouts that settle structure before any visual design.' },
+        { title: 'User flow', caption: 'The path people take, mapped step by step.' },
+        { title: 'Clickable prototype', caption: 'An interactive version to test with real users.' },
+        { title: 'Handoff specs', caption: 'Measurements and details, ready for development.' },
+      ],
     },
     {
-      title: 'Accessibility audit and fix', platform: 'Web', year: 2023,
-      challenge: 'A public booking site failed basic screen reader and contrast checks.',
-      role: 'Accessibility lead: audit, redesign and developer pairing.',
-      outcome: 'The site passed WCAG 2.2 AA, and phone bookings dropped as online use grew.',
-      duration: '6 weeks', tools: 'Figma, NVDA, axe',
-      approach: 'Audited against WCAG 2.2, fixed contrast and focus order, and tested with screen reader users alongside developers.',
-      metrics: [['AA', 'WCAG 2.2 level reached'], ['0', 'critical issues left']],
+      kind: 'responsive', title: 'Responsive design', label: 'Adaptive layouts',
+      summary: 'Layouts that work as well on a phone as on a desktop.',
+      about: 'Interfaces designed to adapt across desktop, tablet and phone, keeping content clear and actions easy to reach on every screen.',
+      includes: ['Responsive design', 'Website and landing page design', 'Dashboard interfaces', 'Design systems'],
+      tools: 'Figma, HTML and CSS',
+      slides: [
+        { title: 'Home page', caption: 'The same page, reorganized for each screen size.' },
+        { title: 'Dashboard', caption: 'Data and navigation that adapt without losing clarity.' },
+        { title: 'Product page', caption: 'Key details and actions stay in view on small screens.' },
+        { title: 'Navigation', caption: 'Menus that grow from a full bar to a simple drawer.' },
+      ],
     },
   ];
 
   /* ===== REPLACE YOUR IMAGES HERE =====
      One entry per project, in the same order as PROJECTS above.
-     cover = main image (level preview and top of the case file). shots = gallery images.
-     Put an image URL or a data:image/... string between the quotes.
-     Leave '' to show the placeholder (an empty cover shows the drawn illustration).
-     Tip: 1600x720 for covers, 1200x750 for gallery shots. */
+     cover  = image on the project card (wide, about 1600x720). Leave '' to use the drawn cover.
+     slides = one image per slide, in order. Leave '' to show the drawn placeholder.
+       Logofolio: 1200x900 (4:3)           Websites: 1600x1000 (16:10)
+       Dashboards: 1600x900 (16:9)         Mobile apps: 900x1950 (phone screens)
+       Design systems: 1600x1000 (16:10)   Wireframes & prototypes: 1600x1000 (16:10)
+       Responsive design: 1600x1000 (16:10)
+     Put an image URL or a data:image/... string between the quotes. */
   const PROJECT_IMAGES = [
-    { cover: '', shots: ['', '', ''] },
-    { cover: '', shots: ['', '', ''] },
-    { cover: '', shots: ['', '', ''] },
-    { cover: '', shots: ['', '', ''] },
-    { cover: '', shots: ['', '', ''] },
-    { cover: '', shots: ['', '', ''] },
-    { cover: '', shots: ['', '', ''] },
+    { cover: '', slides: ['', '', '', ''] },
+    { cover: '', slides: ['', '', '', ''] },
+    { cover: '', slides: ['', '', '', ''] },
+    { cover: '', slides: ['', '', '', ''] },
+    { cover: '', slides: ['', '', '', ''] },
+    { cover: '', slides: ['', '', '', ''] },
+    { cover: '', slides: ['', '', '', ''] },
   ];
 
   /* ==========================================================================
@@ -481,7 +731,6 @@ dialog[open]{animation:pop .2s steps(4)}
   const $ = (id) => document.getElementById(id);
   const prefersReducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pad2 = (n) => String(n).padStart(2, '0');
-  const projectLabel = (project) => `${project.platform} · ${project.year}`;
   const escapeAttr = (text) => String(text)
     .replace(/&/g, '&amp;').replace(/'/g, '&#39;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
@@ -494,36 +743,202 @@ dialog[open]{animation:pop .2s steps(4)}
   }
 
   /* ==========================================================================
-     Project covers (image if provided, otherwise a seeded pixel mosaic)
+     Drawn placeholders (shown until you add your own images)
      ========================================================================== */
-  const MOSAIC = { cols: 20, rows: 9, cell: 20 };
+  const ART = { bg: '#0B0B16', panel: '#161628', line: '#2C2C4A', dim: '#3A3A60', ink: '#EDEAD8', mut: '#A9A8BD', gold: '#F2C94C', cyan: '#3FCFBF', indigo: '#5B54D6' };
+  const SPRITE_COLORS = { G: 'gold', C: 'cyan', I: 'indigo', W: 'ink', M: 'mut' };
+  const EMBLEM = [
+    '.GGGG........C..',
+    'GGGGGGIIIII.CCC.',
+    'GGGGGGIIIII.CCC.',
+    'GGGGGGIIIIICCCCC',
+    'GGGGGGIIIIICCCCC',
+    '.GGGG.IIIIICCCCC',
+  ];
+  const VIEW = { logo: [400, 300], website: [400, 250], dashboard: [400, 225], app: [180, 390], system: [400, 250], wire: [400, 250], responsive: [400, 250] };
 
-  function createSeededRandom(seed) {
-    let state = seed;
-    return () => {
-      state = (state * 9301 + 49297) % 233280;
-      return state / 233280;
-    };
-  }
+  const svgDoc = (width, height, body, label, fit = 'slice') =>
+    `<svg viewBox='0 0 ${width} ${height}' xmlns='http://www.w3.org/2000/svg' shape-rendering='crispEdges' preserveAspectRatio='xMidYMid ${fit}' role='img' aria-label='${escapeAttr(label)}'><rect width='${width}' height='${height}' fill='${ART.bg}'/>${body}</svg>`;
+  /** [x, y, width, height, color name] -> SVG rectangles */
+  const rects = (list) => list.map(([x, y, w, ht, c]) => `<rect x='${x}' y='${y}' width='${w}' height='${ht}' fill='${ART[c]}'/>`).join('');
+  /** Sprite rows -> rectangles (one per pixel) */
+  const spriteRects = (rows, x, y, cell) => rows.flatMap((row, r) => [...row].flatMap((code, c) =>
+    code === '.' ? [] : [[x + c * cell, y + r * cell, cell, cell, SPRITE_COLORS[code]]]));
 
-  function buildMosaicSvg(index, title) {
-    const { cols, rows, cell } = MOSAIC;
-    const random = createSeededRandom(index * 13 + 5);
-    const goldCell = (index * 37 + 11) % (cols * rows);
-    const accentCell = (index * 59 + 90) % (cols * rows);
-    const cells = [];
-    for (let row = 0; row < rows; row++) {
-      for (let col = 0; col < cols; col++) {
-        const n = random();
-        let fill = n < .7 ? '#11111F' : n < .9 ? '#171730' : n < .97 ? '#1F2A3E' : '#235B58';
-        const cellIndex = row * cols + col;
-        if (cellIndex === goldCell) fill = '#F2C94C';
-        if (cellIndex === accentCell) fill = '#3A3A8A';
-        cells.push(`<rect x='${col * cell + 1}' y='${row * cell + 1}' width='${cell - 2}' height='${cell - 2}' fill='${fill}'/>`);
-      }
-    }
-    return `<svg viewBox='0 0 ${cols * cell} ${rows * cell}' xmlns='http://www.w3.org/2000/svg' shape-rendering='crispEdges' role='img' aria-label='Abstract cover for ${escapeAttr(title)}'><rect width='${cols * cell}' height='${rows * cell}' fill='#0B0B16'/>${cells.join('')}</svg>`;
-  }
+  const SITE_NAV = [[0, 0, 400, 24, 'panel'], [12, 8, 34, 8, 'gold'], [236, 9, 26, 6, 'mut'], [272, 9, 26, 6, 'mut'], [308, 9, 26, 6, 'mut'], [346, 5, 42, 14, 'indigo']];
+  const DASH_SHELL = [[0, 0, 58, 225, 'panel'], [12, 14, 34, 8, 'gold'], ...[44, 60, 76, 92, 108].map((y) => [12, y, 34, 5, 'mut']), [58, 0, 342, 24, 'panel'], [70, 9, 60, 6, 'mut'], [372, 6, 12, 12, 'cyan']];
+  const PHONE_SHELL = [[0, 0, 180, 18, 'panel'], [10, 6, 20, 5, 'mut'], [150, 6, 20, 5, 'mut'], [66, 380, 48, 4, 'dim']];
+  /** A faint dot grid, like a design canvas. */
+  const DOT_GRID = Array.from({ length: 12 }, (_, r) => Array.from({ length: 20 }, (_, c) => [c * 20 + 9, r * 20 + 9, 2, 2, 'line'])).flat();
+  const shift = (list, dx, dy) => list.map(([x, y, w, ht, c]) => [x + dx, y + dy, w, ht, c]);
+  /** Laptop, tablet and phone showing three layouts of the same page (interiors: 194x124, 68x100, 38x70). */
+  const devices = (laptop, tablet, phone) => [
+    [30, 30, 202, 132, 'ink'], [34, 34, 194, 124, 'bg'], ...shift(laptop, 34, 34), [18, 162, 226, 8, 'ink'], [100, 162, 62, 3, 'dim'],
+    [252, 64, 76, 108, 'ink'], [256, 68, 68, 100, 'bg'], ...shift(tablet, 256, 68),
+    [340, 96, 44, 76, 'ink'], [343, 99, 38, 70, 'bg'], ...shift(phone, 343, 99),
+    [10, 176, 380, 2, 'line'],
+  ];
+
+  /** Four placeholder slides per kind, drawn like simple wireframes. */
+  const SLIDE_ART = {
+    logo: [
+      () => [
+        [20, 20, 12, 3, 'dim'], [20, 20, 3, 12, 'dim'], [368, 20, 12, 3, 'dim'], [377, 20, 3, 12, 'dim'],
+        [20, 277, 12, 3, 'dim'], [20, 268, 3, 12, 'dim'], [368, 277, 12, 3, 'dim'], [377, 268, 3, 12, 'dim'],
+        ...spriteRects(EMBLEM, 120, 82, 10), [140, 172, 120, 12, 'ink'], [170, 196, 60, 7, 'mut'],
+      ],
+      () => [[20, 25, 'panel', 'gold'], [210, 25, 'gold', 'bg'], [20, 155, 'cyan', 'bg'], [210, 155, 'indigo', 'ink']].flatMap(([x, y, back, front]) => [
+        [x, y, 170, 120, back], [x + 60, y + 25, 50, 50, front], [x + 72, y + 37, 26, 26, back], [x + 40, y + 88, 90, 8, front], [x + 60, y + 102, 50, 5, front],
+      ]),
+      () => [
+        ...['gold', 'cyan', 'indigo', 'ink', 'mut'].map((c, i) => [28 + i * 72, 30, 64, 110, c]),
+        [28, 165, 200, 16, 'ink'], [28, 190, 150, 16, 'ink'], [28, 222, 320, 6, 'mut'], [28, 236, 280, 6, 'mut'], [28, 250, 240, 6, 'mut'], [300, 165, 50, 22, 'dim'],
+      ],
+      () => [
+        [40, 60, 170, 100, 'line'], [43, 63, 164, 94, 'panel'], ...spriteRects(EMBLEM, 58, 78, 5), [58, 122, 80, 6, 'ink'], [58, 134, 50, 4, 'mut'],
+        [190, 130, 170, 110, 'dim'], [190, 130, 170, 8, 'indigo'], ...spriteRects(EMBLEM, 245, 175, 4), [230, 210, 90, 6, 'ink'],
+        [320, 40, 50, 50, 'gold'], [332, 52, 26, 26, 'bg'],
+      ],
+    ],
+    website: [
+      () => [...SITE_NAV, [32, 50, 170, 12, 'ink'], [32, 68, 120, 12, 'ink'], [32, 94, 150, 6, 'mut'], [32, 106, 128, 6, 'mut'], [32, 130, 58, 18, 'gold'],
+        [226, 44, 148, 112, 'indigo'], [246, 62, 44, 44, 'gold'], [300, 96, 54, 48, 'cyan'],
+        ...[['gold', 32], ['cyan', 148], ['indigo', 264]].flatMap(([c, x]) => [[x, 172, 104, 58, 'panel'], [x + 10, 182, 24, 24, c], [x + 10, 214, 70, 5, 'mut']])],
+      () => [...SITE_NAV, [32, 40, 110, 12, 'ink'], [32, 58, 180, 6, 'mut'],
+        ...[['gold', 84], ['cyan', 126], ['indigo', 168]].flatMap(([c, y]) => [[32, y, 30, 30, c], [74, y + 4, 120, 8, 'ink'], [74, y + 18, 170, 5, 'mut']]),
+        [270, 84, 100, 114, 'panel'], [284, 98, 72, 10, 'ink'], [284, 116, 60, 5, 'mut'], [284, 130, 66, 5, 'mut'], [284, 164, 72, 20, 'gold']],
+      () => [...SITE_NAV, [0, 24, 400, 150, 'panel'], [80, 56, 240, 14, 'ink'], [110, 78, 180, 14, 'ink'], [120, 104, 160, 6, 'mut'], [166, 124, 68, 20, 'gold'],
+        ...[40, 110, 180, 250, 320].map((x) => [x, 196, 50, 12, 'dim']), [150, 222, 100, 5, 'mut']],
+      () => [...SITE_NAV, [32, 44, 90, 12, 'ink'], [32, 70, 170, 20, 'panel'], [32, 98, 170, 20, 'panel'], [32, 126, 170, 44, 'panel'], [32, 182, 70, 20, 'gold'],
+        [224, 44, 148, 150, 'dim'], [224, 100, 148, 3, 'line'], [224, 150, 148, 3, 'line'], [290, 44, 3, 150, 'line'], [250, 80, 10, 10, 'gold'], [300, 120, 10, 10, 'cyan'], [270, 160, 10, 10, 'indigo']],
+    ],
+    dashboard: [
+      () => [...DASH_SHELL,
+        ...[70, 152, 234, 316].flatMap((x, i) => [[x, 34, 74, 42, 'panel'], [x + 8, 44, 34, 10, 'ink'], [x + 8, 62, 50, 5, 'mut'], [x + 54, 44, 12, 10, ['cyan', 'gold', 'indigo', 'cyan'][i]]]),
+        [70, 86, 200, 128, 'panel'], ...[0, 8, 6, 18, 14, 26, 22, 34, 30, 44, 40, 52, 48, 60, 66].map((v, i) => [80 + i * 12, 200 - v, 10, 4, 'gold']),
+        [278, 86, 112, 128, 'panel'], ...[30, 50, 38, 70, 56, 84].map((v, i) => [288 + i * 17, 204 - v, 12, v, i % 2 ? 'indigo' : 'cyan'])],
+      () => [...DASH_SHELL, [70, 34, 320, 108, 'panel'],
+        ...Array.from({ length: 30 }, (_, i) => { const v = 46 + Math.round(22 * Math.sin(i / 3) + 12 * Math.sin(i / 1.3)); return [[80 + i * 10, 134 - v, 8, v, 'indigo'], [80 + i * 10, 134 - v, 8, 3, 'cyan']]; }).flat(),
+        [70, 152, 150, 62, 'panel'], [90, 162, 40, 40, 'gold'], [100, 172, 20, 20, 'panel'], [96, 162, 14, 14, 'cyan'], [142, 168, 60, 5, 'ink'], [142, 180, 44, 5, 'mut'], [142, 192, 52, 5, 'mut'],
+        [228, 152, 162, 62, 'panel'], ...[['cyan', 120], ['gold', 90], ['indigo', 60]].flatMap(([c, w], i) => [[240, 164 + i * 16, 138, 6, 'dim'], [240, 164 + i * 16, w, 6, c]])],
+      () => [...DASH_SHELL, [70, 34, 320, 180, 'panel'], [70, 34, 320, 20, 'line'], [80, 40, 40, 6, 'ink'], [200, 40, 30, 6, 'mut'], [280, 40, 30, 6, 'mut'], [334, 40, 30, 6, 'mut'],
+        ...Array.from({ length: 6 }, (_, i) => { const y = 58 + i * 26; return [[80, y + 4, 12, 12, ['cyan', 'gold', 'indigo'][i % 3]], [100, y + 5, 60, 6, 'ink'], [100, y + 14, 46, 4, 'mut'], [200, y + 8, 50, 6, 'mut'], [280, y + 8, 34, 6, 'mut'], [334, y + 4, 44, 14, ['cyan', 'gold', 'dim'][(i + 1) % 3]], [70, y + 22, 320, 2, 'line']]; }).flat()],
+      () => [...DASH_SHELL, ...[[70, 98], [176, 98], [282, 108]].flatMap(([x, w], c) => [[x, 34, w, 180, 'panel'], [x + 10, 44, 50, 6, 'ink'],
+        ...[0, 1, 2].flatMap((i) => [[x + 8, 62 + i * 50, w - 16, 42, 'bg'], [x + 8, 62 + i * 50, 3, 42, ['cyan', 'gold', 'indigo'][(c + i) % 3]], [x + 18, 70 + i * 50, w - 44, 6, 'ink'], [x + 18, 84 + i * 50, w - 64, 4, 'mut']])])],
+    ],
+    app: [
+      () => [...PHONE_SHELL, [20, 34, 140, 150, 'indigo'], [50, 60, 44, 44, 'gold'], [96, 100, 44, 44, 'cyan'], [40, 140, 30, 30, 'ink'],
+        [34, 204, 112, 12, 'ink'], [48, 222, 84, 12, 'ink'], [34, 248, 112, 6, 'mut'], [44, 260, 92, 6, 'mut'],
+        [72, 296, 8, 8, 'gold'], [88, 296, 8, 8, 'dim'], [104, 296, 8, 8, 'dim'], [24, 326, 132, 34, 'gold'], [66, 340, 48, 6, 'bg']],
+      () => [...PHONE_SHELL, [16, 30, 26, 26, 'cyan'], [50, 34, 70, 8, 'ink'], [50, 46, 44, 5, 'mut'], [16, 68, 148, 24, 'panel'], [26, 77, 50, 6, 'mut'],
+        [16, 104, 40, 16, 'gold'], [62, 104, 40, 16, 'panel'], [108, 104, 40, 16, 'panel'],
+        ...['indigo', 'cyan', 'gold'].flatMap((c, i) => [[16, 132 + i * 70, 148, 62, 'panel'], [22, 138 + i * 70, 50, 50, c], [80, 144 + i * 70, 70, 8, 'ink'], [80, 158 + i * 70, 52, 5, 'mut'], [80, 170 + i * 70, 34, 8, 'gold']]),
+        [0, 344, 180, 32, 'panel'], ...[26, 60, 94, 128].map((x, i) => [x, 354, 12, 12, i ? 'dim' : 'gold'])],
+      () => [...PHONE_SHELL, [0, 18, 180, 150, 'indigo'], [40, 50, 60, 60, 'gold'], [110, 90, 50, 50, 'cyan'], [12, 28, 20, 20, 'panel'],
+        [16, 184, 110, 12, 'ink'], [16, 204, 80, 6, 'mut'], [16, 224, 36, 16, 'panel'], [58, 224, 36, 16, 'panel'], [100, 224, 36, 16, 'panel'],
+        [16, 254, 148, 6, 'mut'], [16, 266, 148, 6, 'mut'], [16, 278, 110, 6, 'mut'], [16, 304, 46, 10, 'ink'], [16, 330, 148, 34, 'gold'], [64, 344, 52, 6, 'bg']],
+      () => [...PHONE_SHELL, [60, 36, 60, 60, 'cyan'], [78, 52, 24, 24, 'bg'], [60, 108, 60, 10, 'ink'], [72, 124, 36, 5, 'mut'],
+        ...['gold', 'cyan', 'indigo', 'gold'].flatMap((c, i) => [[16, 150 + i * 46, 148, 38, 'panel'], [24, 160 + i * 46, 18, 18, c], [52, 164 + i * 46, 60, 7, 'ink'], [128, 162 + i * 46, 28, 14, 'dim'], [i % 2 ? 130 : 142, 164 + i * 46, 10, 10, i % 2 ? 'mut' : 'gold']])],
+    ],
+    system: [
+      () => [[24, 16, 90, 10, 'ink'],
+        [24, 44, 70, 22, 'gold'], [104, 44, 70, 22, 'line'], [106, 46, 66, 18, 'panel'], [184, 44, 70, 22, 'dim'],
+        [24, 84, 180, 22, 'line'], [26, 86, 176, 18, 'bg'], [32, 92, 60, 6, 'mut'],
+        [224, 86, 36, 18, 'cyan'], [244, 88, 14, 14, 'bg'], [276, 86, 16, 16, 'gold'], [280, 90, 8, 8, 'bg'], [300, 86, 16, 16, 'dim'],
+        [24, 124, 40, 16, 'indigo'], [70, 124, 40, 16, 'cyan'], [116, 124, 40, 16, 'gold'],
+        [24, 156, 170, 76, 'panel'], [32, 164, 54, 40, 'indigo'], [94, 166, 90, 8, 'ink'], [94, 180, 70, 5, 'mut'], [94, 192, 80, 5, 'mut'], [32, 214, 50, 12, 'gold'],
+        [210, 156, 170, 76, 'panel'], [218, 166, 10, 10, 'cyan'], [234, 168, 100, 6, 'ink'], [218, 186, 10, 10, 'gold'], [234, 188, 80, 6, 'ink'], [218, 206, 10, 10, 'indigo'], [234, 208, 90, 6, 'ink']],
+      () => [[24, 16, 80, 10, 'ink'], ...['gold', 'cyan', 'indigo', 'ink', 'mut', 'dim', 'line', 'panel'].map((c, i) => [24 + i * 44, 36, 38, 38, c]),
+        [24, 96, 200, 22, 'ink'], [24, 128, 160, 16, 'ink'], [24, 154, 130, 12, 'ink'], [24, 178, 260, 6, 'mut'], [24, 190, 230, 6, 'mut'], [24, 202, 200, 6, 'mut'],
+        [290, 96, 86, 100, 'panel'], [306, 112, 54, 10, 'ink'], [306, 130, 40, 6, 'mut'], [306, 144, 54, 6, 'mut'], [306, 166, 30, 16, 'gold']],
+      () => [...Array.from({ length: 12 }, (_, i) => [24 + i * 30, 20, 22, 200, 'panel']),
+        [24, 44, 172, 44, 'indigo'], [204, 44, 172, 44, 'gold'], [24, 104, 82, 60, 'cyan'], [114, 104, 82, 60, 'cyan'], [204, 104, 172, 60, 'line'],
+        [24, 186, 8, 8, 'gold'], [40, 186, 16, 8, 'gold'], [64, 186, 24, 8, 'gold'], [96, 186, 32, 8, 'gold'], [136, 186, 48, 8, 'gold']],
+      () => [[24, 24, 84, 200, 'panel'], [34, 36, 50, 6, 'ink'], ...[0, 1, 2, 3, 4].map((i) => [34, 56 + i * 20, i === 1 ? 60 : 44, 5, i === 1 ? 'gold' : 'mut']),
+        [124, 30, 120, 14, 'ink'], [124, 54, 244, 6, 'mut'], [124, 66, 220, 6, 'mut'], [124, 78, 190, 6, 'mut'],
+        [124, 100, 244, 44, 'panel'], [132, 110, 40, 5, 'cyan'], [176, 110, 60, 5, 'gold'], [132, 122, 80, 5, 'mut'], [132, 132, 100, 5, 'mut'],
+        [124, 158, 118, 64, 'panel'], [124, 158, 118, 3, 'cyan'], [132, 172, 60, 6, 'ink'], [132, 186, 90, 5, 'mut'], [132, 198, 70, 5, 'mut'],
+        [250, 158, 118, 64, 'panel'], [250, 158, 118, 3, 'gold'], [258, 172, 60, 6, 'ink'], [258, 186, 90, 5, 'mut'], [258, 198, 70, 5, 'mut']],
+    ],
+    wire: [
+      () => [...DOT_GRID, ...[[30, 0], [150, 1], [270, 2]].flatMap(([x, i]) => [
+        [x, 28, 100, 190, 'dim'], [x + 2, 30, 96, 186, 'bg'], [x + 8, 38, 36, 6, 'mut'], [x + 78, 38, 14, 6, 'mut'], [x + 8, 52, 84, 50, 'dim'],
+        ...(i === 1 ? [110, 126, 142, 158].map((y) => [x + 8, y, 84, 10, 'mut']) : [[x + 8, 110, 70, 5, 'mut'], [x + 8, 120, 84, 5, 'mut'], [x + 8, 130, 60, 5, 'mut']]),
+        [x + 8, 186, i === 2 ? 84 : 40, 16, i === 0 ? 'gold' : 'dim']])],
+      () => [...DOT_GRID, ...[[24, 50, 'gold'], [118, 50, 'cyan'], [212, 50, 'cyan'], [306, 50, 'indigo'], [118, 150, 'cyan'], [212, 150, 'cyan']].flatMap(([x, y, c]) => [
+        [x, y, 64, 46, 'panel'], [x, y, 64, 5, c], [x + 8, y + 14, 40, 5, 'ink'], [x + 8, y + 24, 30, 4, 'mut'], [x + 8, y + 33, 44, 4, 'mut']]),
+        [88, 71, 30, 3, 'mut'], [182, 71, 30, 3, 'mut'], [276, 71, 30, 3, 'mut'], [150, 96, 3, 54, 'mut'], [182, 171, 30, 3, 'mut'], [244, 96, 3, 54, 'mut']],
+      () => [...DOT_GRID, [24, 70, 80, 120, 'panel'], [28, 76, 40, 5, 'ink'], [28, 88, 64, 30, 'indigo'], [28, 126, 60, 4, 'mut'],
+        [296, 70, 80, 120, 'panel'], [300, 76, 40, 5, 'ink'], [300, 88, 64, 30, 'cyan'], [300, 126, 60, 4, 'mut'],
+        [140, 24, 120, 202, 'ink'], [144, 28, 112, 194, 'bg'], [152, 38, 50, 6, 'ink'], [152, 52, 96, 60, 'indigo'], [168, 64, 30, 30, 'gold'],
+        [152, 122, 96, 5, 'mut'], [152, 132, 80, 5, 'mut'], [152, 142, 90, 5, 'mut'],
+        [148, 168, 104, 34, 'cyan'], [150, 170, 100, 30, 'bg'], [152, 172, 96, 26, 'gold'], [176, 182, 48, 6, 'bg'],
+        [104, 100, 36, 3, 'gold'], [252, 185, 44, 3, 'gold'],
+        [236, 186, 4, 4, 'ink'], [236, 190, 8, 4, 'ink'], [236, 194, 12, 4, 'ink'], [236, 198, 16, 4, 'ink'], [236, 202, 20, 4, 'ink']],
+      () => [...DOT_GRID, [100, 60, 170, 110, 'panel'], [116, 76, 60, 8, 'ink'], [116, 92, 100, 5, 'mut'], [116, 104, 80, 5, 'mut'], [116, 126, 70, 26, 'gold'], [196, 126, 56, 26, 'dim'],
+        [100, 46, 170, 2, 'cyan'], [100, 42, 2, 10, 'cyan'], [268, 42, 2, 10, 'cyan'], [160, 30, 50, 12, 'cyan'], [172, 34, 26, 4, 'bg'],
+        [84, 60, 2, 110, 'indigo'], [80, 60, 10, 2, 'indigo'], [80, 168, 10, 2, 'indigo'],
+        [296, 40, 84, 170, 'panel'], [306, 52, 60, 6, 'ink'], [306, 66, 44, 5, 'mut'], [306, 90, 14, 14, 'gold'], [324, 90, 14, 14, 'cyan'], [342, 90, 14, 14, 'indigo'],
+        [306, 116, 64, 4, 'mut'], [306, 128, 50, 4, 'mut'], [306, 140, 64, 4, 'mut'], [306, 164, 64, 16, 'dim']],
+    ],
+    responsive: [
+      () => devices(
+        [[0, 0, 194, 10, 'panel'], [4, 3, 14, 4, 'gold'], [120, 3, 12, 4, 'mut'], [138, 3, 12, 4, 'mut'], [156, 3, 12, 4, 'mut'], [174, 2, 14, 6, 'indigo'],
+          [12, 22, 70, 8, 'ink'], [12, 34, 50, 8, 'ink'], [12, 50, 64, 4, 'mut'], [12, 58, 54, 4, 'mut'], [12, 70, 26, 10, 'gold'], [110, 20, 72, 56, 'indigo'], [124, 30, 22, 22, 'gold'],
+          [12, 90, 52, 28, 'panel'], [72, 90, 52, 28, 'panel'], [132, 90, 52, 28, 'panel']],
+        [[0, 0, 68, 8, 'panel'], [3, 2, 10, 4, 'gold'], [52, 2, 12, 4, 'indigo'], [6, 16, 46, 6, 'ink'], [6, 26, 34, 6, 'ink'], [6, 38, 50, 3, 'mut'], [6, 48, 56, 26, 'indigo'], [16, 54, 14, 14, 'gold'], [6, 80, 26, 16, 'panel'], [36, 80, 26, 16, 'panel']],
+        [[0, 0, 38, 7, 'panel'], [3, 2, 8, 3, 'gold'], [28, 2, 7, 3, 'mut'], [4, 12, 28, 5, 'ink'], [4, 20, 20, 5, 'ink'], [4, 30, 30, 3, 'mut'], [4, 38, 16, 7, 'gold'], [4, 50, 30, 14, 'indigo']]),
+      () => devices(
+        [[0, 0, 28, 124, 'panel'], [6, 6, 16, 4, 'gold'], [6, 18, 16, 3, 'mut'], [6, 26, 16, 3, 'mut'], [6, 34, 16, 3, 'mut'], [28, 0, 166, 10, 'panel'],
+          [36, 18, 36, 20, 'panel'], [78, 18, 36, 20, 'panel'], [120, 18, 36, 20, 'panel'], [40, 22, 10, 4, 'ink'], [82, 22, 10, 4, 'ink'], [124, 22, 10, 4, 'ink'],
+          [36, 46, 92, 70, 'panel'], [44, 96, 8, 16, 'cyan'], [56, 86, 8, 26, 'indigo'], [68, 92, 8, 20, 'cyan'], [80, 76, 8, 36, 'indigo'], [92, 84, 8, 28, 'cyan'], [104, 66, 8, 46, 'indigo'],
+          [134, 46, 52, 70, 'panel'], [140, 54, 36, 4, 'ink'], [140, 64, 28, 3, 'mut'], [140, 74, 36, 3, 'mut']],
+        [[0, 0, 68, 8, 'panel'], [0, 8, 10, 92, 'panel'], [14, 14, 24, 16, 'panel'], [42, 14, 24, 16, 'panel'], [14, 36, 52, 34, 'panel'],
+          [18, 60, 6, 8, 'cyan'], [27, 54, 6, 14, 'indigo'], [36, 58, 6, 10, 'cyan'], [45, 48, 6, 20, 'indigo'], [54, 52, 6, 16, 'cyan'], [14, 76, 52, 18, 'panel']],
+        [[0, 0, 38, 7, 'panel'], [3, 10, 32, 12, 'panel'], [3, 25, 32, 12, 'panel'], [3, 40, 32, 18, 'panel'], [6, 52, 4, 4, 'cyan'], [12, 48, 4, 8, 'indigo'], [18, 50, 4, 6, 'cyan'], [24, 44, 4, 12, 'indigo'], [3, 62, 32, 6, 'panel']]),
+      () => devices(
+        [[0, 0, 194, 10, 'panel'], [4, 3, 14, 4, 'gold'], [12, 20, 80, 90, 'indigo'], [32, 40, 40, 40, 'gold'], [104, 22, 70, 8, 'ink'], [104, 36, 50, 5, 'mut'], [104, 48, 30, 10, 'ink'],
+          [104, 68, 18, 8, 'panel'], [126, 68, 18, 8, 'panel'], [148, 68, 18, 8, 'panel'], [104, 84, 76, 3, 'mut'], [104, 92, 70, 3, 'mut'], [104, 102, 50, 12, 'gold']],
+        [[0, 0, 68, 8, 'panel'], [6, 14, 56, 40, 'indigo'], [22, 22, 24, 24, 'gold'], [6, 60, 40, 6, 'ink'], [6, 70, 30, 4, 'mut'], [6, 78, 18, 6, 'ink'], [6, 88, 36, 8, 'gold']],
+        [[0, 0, 38, 7, 'panel'], [4, 10, 30, 24, 'indigo'], [12, 16, 14, 12, 'gold'], [4, 38, 22, 4, 'ink'], [4, 46, 12, 4, 'ink'], [4, 56, 30, 8, 'gold']]),
+      () => devices(
+        [[0, 0, 194, 14, 'panel'], [6, 5, 16, 4, 'gold'], [90, 5, 14, 4, 'mut'], [110, 5, 14, 4, 'mut'], [130, 5, 14, 4, 'mut'], [150, 5, 14, 4, 'mut'], [172, 3, 18, 8, 'indigo'],
+          [12, 26, 170, 24, 'panel'], [12, 58, 80, 50, 'panel'], [102, 58, 80, 50, 'panel']],
+        [[0, 0, 68, 10, 'panel'], [3, 3, 10, 4, 'gold'], [28, 3, 8, 3, 'mut'], [40, 3, 8, 3, 'mut'], [56, 3, 8, 2, 'ink'], [56, 6, 8, 2, 'ink'],
+          [6, 16, 56, 20, 'panel'], [6, 42, 26, 40, 'panel'], [36, 42, 26, 40, 'panel']],
+        [[0, 0, 38, 8, 'panel'], [3, 3, 8, 3, 'gold'], [28, 2, 7, 2, 'ink'], [28, 5, 7, 2, 'ink'], [0, 8, 38, 62, 'bg'],
+          [4, 14, 28, 5, 'ink'], [4, 24, 22, 4, 'mut'], [4, 32, 26, 4, 'mut'], [4, 40, 20, 4, 'mut'], [4, 52, 30, 8, 'gold']]),
+    ],
+  };
+
+  /** Wide cover for each project card (400x180). */
+  const COVER_ART = {
+    logo: [[24, 'panel', 'gold'], [116, 'gold', 'bg'], [208, 'cyan', 'bg'], [300, 'indigo', 'ink']].flatMap(([x, back, front]) => [
+      [x, 30, 80, 120, back], [x + 22, 50, 36, 36, front], [x + 30, 58, 20, 20, back], [x + 14, 100, 52, 6, front], [x + 24, 114, 32, 4, front]]),
+    website: [[30, 20, 240, 140, 'panel'], [30, 20, 240, 16, 'line'], [38, 26, 5, 5, 'gold'], [47, 26, 5, 5, 'cyan'], [56, 26, 5, 5, 'dim'],
+      [44, 48, 90, 8, 'ink'], [44, 62, 66, 8, 'ink'], [44, 80, 100, 4, 'mut'], [44, 90, 80, 4, 'mut'], [44, 106, 34, 12, 'gold'], [170, 46, 88, 70, 'indigo'], [184, 58, 24, 24, 'gold'], [220, 82, 28, 24, 'cyan'],
+      [44, 128, 64, 24, 'bg'], [116, 128, 64, 24, 'bg'], [188, 128, 70, 24, 'bg'],
+      [292, 40, 66, 116, 'panel'], [298, 50, 54, 6, 'ink'], [298, 62, 40, 5, 'mut'], [298, 78, 54, 40, 'indigo'], [298, 126, 54, 18, 'gold']],
+    dashboard: [[30, 20, 340, 140, 'panel'], [30, 20, 44, 140, 'line'], [38, 30, 28, 6, 'gold'],
+      ...[84, 148, 212, 276].flatMap((x, i) => [[x, 32, 56, 26, 'bg'], [x + 6, 38, 24, 6, 'ink'], [x + 6, 48, 36, 4, 'mut'], [x + 44, 38, 6, 6, ['cyan', 'gold', 'indigo', 'cyan'][i]]]),
+      [84, 68, 170, 82, 'bg'], ...[10, 20, 14, 30, 24, 40, 34, 50, 44, 58].map((v, i) => [94 + i * 15, 142 - v, 10, v, i % 2 ? 'indigo' : 'cyan']),
+      [262, 68, 100, 82, 'bg'], [274, 80, 76, 6, 'dim'], [274, 80, 56, 6, 'cyan'], [274, 96, 76, 6, 'dim'], [274, 96, 40, 6, 'gold'], [274, 112, 76, 6, 'dim'], [274, 112, 64, 6, 'indigo']],
+    app: [[50, 20, 80, 146], [160, 10, 80, 160], [270, 20, 80, 146]].flatMap(([x, y, w, ht], i) => [
+      [x, y, w, ht, i === 1 ? 'gold' : 'dim'], [x + 2, y + 2, w - 4, ht - 4, 'panel'],
+      [x + 8, y + 10, w - 16, 50, ['indigo', 'cyan', 'indigo'][i]], [x + 8, y + 68, w - 16, 7, 'ink'], [x + 8, y + 80, w - 34, 5, 'mut'], [x + 8, y + ht - 30, w - 16, 18, 'gold']]),
+    system: [[40, 20, 320, 140, 'panel'], [56, 36, 60, 20, 'gold'], [124, 36, 60, 20, 'dim'], [192, 36, 60, 20, 'line'],
+      [56, 72, 24, 24, 'gold'], [84, 72, 24, 24, 'cyan'], [112, 72, 24, 24, 'indigo'], [140, 72, 24, 24, 'ink'], [168, 72, 24, 24, 'mut'],
+      [56, 108, 140, 18, 'bg'], [210, 108, 32, 16, 'cyan'], [228, 110, 12, 12, 'bg'],
+      [260, 36, 80, 12, 'ink'], [260, 56, 60, 8, 'mut'], [260, 72, 80, 5, 'mut'], [260, 84, 70, 5, 'mut'],
+      [260, 100, 84, 44, 'bg'], [268, 108, 30, 20, 'indigo'], [304, 110, 32, 5, 'ink'], [304, 120, 24, 4, 'mut'],
+      [56, 136, 30, 12, 'indigo'], [90, 136, 30, 12, 'cyan'], [124, 136, 30, 12, 'gold']],
+    wire: [[60, 24], [160, 24], [260, 24]].flatMap(([x, y], i) => [
+      [x, y, 80, 132, 'dim'], [x + 2, y + 2, 76, 128, 'bg'], [x + 8, y + 10, 30, 5, 'mut'], [x + 8, y + 22, 64, 36, 'dim'],
+      [x + 8, y + 66, 50, 4, 'mut'], [x + 8, y + 76, 64, 4, 'mut'], [x + 8, y + 86, 40, 4, 'mut'], [x + 8, y + 106, i === 0 ? 36 : 64, 12, i === 0 ? 'gold' : 'dim']]).concat([[140, 86, 20, 3, 'gold'], [240, 86, 20, 3, 'gold']]),
+    responsive: [[60, 30, 150, 100, 'ink'], [64, 34, 142, 92, 'bg'], [74, 44, 60, 8, 'ink'], [74, 58, 44, 8, 'ink'], [74, 76, 40, 12, 'gold'], [150, 46, 46, 36, 'indigo'], [50, 130, 170, 6, 'ink'],
+      [236, 50, 56, 84, 'ink'], [240, 54, 48, 76, 'panel'], [246, 62, 36, 6, 'ink'], [246, 74, 30, 4, 'mut'], [246, 86, 36, 24, 'indigo'],
+      [310, 70, 34, 64, 'ink'], [313, 73, 28, 58, 'panel'], [318, 80, 18, 5, 'ink'], [318, 90, 18, 12, 'indigo'], [318, 108, 18, 6, 'gold'], [30, 140, 340, 2, 'line']],
+  };
 
   function markupToElement(markup) {
     const template = document.createElement('template');
@@ -531,18 +946,119 @@ dialog[open]{animation:pop .2s steps(4)}
     return template.content.firstElementChild;
   }
 
-  const getImages = (index) => PROJECT_IMAGES[index] || { cover: '', shots: [] };
+  const getImages = (index) => PROJECT_IMAGES[index] || { cover: '', slides: [] };
 
   function createCover(index) {
-    const { title } = PROJECTS[index];
+    const { title, kind } = PROJECTS[index];
     const { cover } = getImages(index);
-    return cover ? h('img', { src: cover, alt: title }) : markupToElement(buildMosaicSvg(index, title));
+    return cover ? h('img', { src: cover, alt: title }) : markupToElement(svgDoc(400, 180, rects(COVER_ART[kind]), `Cover for ${title}`, 'meet'));
   }
 
-  function createGalleryItem(src, alt, number) {
+  function createSlideImage(index, slideIndex) {
+    const { title, kind, slides } = PROJECTS[index];
+    const alt = `${title}: ${slides[slideIndex].title}`;
+    const src = getImages(index).slides[slideIndex];
     if (src) return h('img', { src, alt, loading: 'lazy' });
-    return h('div', { class: 'image-placeholder', role: 'img', 'aria-label': `Empty image slot: ${alt}` },
-      h('span', {}, `Image ${number}`, h('br'), 'Add your screenshot'));
+    const [width, height] = VIEW[kind];
+    return markupToElement(svgDoc(width, height, rects(SLIDE_ART[kind][slideIndex]()), alt));
+  }
+
+  /* ==========================================================================
+     Slideshow inside the case file (swipe, arrows, dots and the arrow keys)
+     ========================================================================== */
+  function createSlide(index, slideIndex) {
+    const { kind, slides } = PROJECTS[index];
+    const screen = h('div', { class: 'frame-screen' }, createSlideImage(index, slideIndex));
+    let frame;
+    if (kind === 'website') {
+      frame = h('div', { class: 'frame frame--browser' },
+        h('div', { class: 'frame-bar' }, h('i'), h('i'), h('i'), h('span', {}, 'yourwebsite.com')), screen);
+    } else if (kind === 'system' || kind === 'wire') {
+      frame = h('div', { class: 'frame frame--canvas' },
+        h('div', { class: 'frame-bar' }, h('i'), h('i'), h('i'), h('span', {}, kind === 'system' ? 'design-system.fig' : 'prototype.fig')), screen);
+    } else if (kind === 'dashboard') {
+      frame = h('div', { class: 'frame frame--monitor' }, screen, h('div', { class: 'frame-chin' }));
+    } else if (kind === 'app') {
+      frame = h('div', { class: 'frame frame--phone' }, h('div', { class: 'frame-notch' }), screen);
+    } else {
+      frame = h('div', { class: 'frame frame--board' }, screen); // logo and responsive boards
+    }
+    return h('figure', { class: 'slide', role: 'group', 'aria-roledescription': 'slide', 'aria-label': `${slideIndex + 1} of ${slides.length}` }, frame);
+  }
+
+  function createSlideshow() {
+    const stage = $('slideshow');
+    const viewport = $('slides');
+    const dots = $('slide-dots');
+    let project = PROJECTS[0];
+    let items = [];
+    let active = 0;
+    let scrollQueued = false;
+
+    function setActive(index) {
+      active = index;
+      const slide = project.slides[index];
+      items.forEach((item, i) => item.classList.toggle('is-active', i === index));
+      [...dots.children].forEach((dot, i) => {
+        if (i === index) dot.setAttribute('aria-current', 'true');
+        else dot.removeAttribute('aria-current');
+      });
+      $('slide-counter').textContent = `${index + 1} / ${items.length}`;
+      $('slide-title').textContent = slide.title;
+      $('slide-caption').textContent = slide.caption;
+    }
+
+    function go(index, behavior = prefersReducedMotion ? 'auto' : 'smooth') {
+      const slide = items[index];
+      if (!slide) return;
+      viewport.scrollTo({ left: slide.offsetLeft - (viewport.clientWidth - slide.offsetWidth) / 2, behavior });
+    }
+
+    const step = (delta) => go((active + delta + items.length) % items.length);
+
+    // While scrolling or swiping, the slide closest to the middle becomes the active one.
+    function detectActive() {
+      const middle = viewport.scrollLeft + viewport.clientWidth / 2;
+      let best = 0;
+      let bestDistance = Infinity;
+      items.forEach((item, i) => {
+        const distance = Math.abs(item.offsetLeft + item.offsetWidth / 2 - middle);
+        if (distance < bestDistance) { best = i; bestDistance = distance; }
+      });
+      if (best !== active) setActive(best);
+    }
+
+    viewport.addEventListener('scroll', () => {
+      if (scrollQueued) return;
+      scrollQueued = true;
+      requestAnimationFrame(() => { scrollQueued = false; detectActive(); });
+    }, { passive: true });
+    $('slide-prev').addEventListener('click', () => step(-1));
+    $('slide-next').addEventListener('click', () => step(1));
+    addEventListener('resize', () => { if ($('case-dialog').open) go(active, 'auto'); });
+
+    return {
+      step,
+      show(index) {
+        project = PROJECTS[index];
+        stage.dataset.kind = project.kind;
+        viewport.setAttribute('aria-label', `${project.title} slideshow`);
+        items = project.slides.map((_, i) => createSlide(index, i));
+        viewport.replaceChildren(...items);
+        dots.replaceChildren(...items.map((_, i) => {
+          const dot = h('button', { type: 'button', class: 'slide-dot', 'aria-label': `Go to slide ${i + 1}` });
+          dot.addEventListener('click', () => go(i));
+          return dot;
+        }));
+        setActive(0);
+      },
+      // Called once the dialog is open: a closed dialog has no layout, and the browser
+      // would otherwise restore the previous scroll position when it opens again.
+      reset() {
+        viewport.scrollTo({ left: 0, behavior: 'auto' });
+        setActive(0);
+      },
+    };
   }
 
   /* ==========================================================================
@@ -550,85 +1066,93 @@ dialog[open]{animation:pop .2s steps(4)}
      ========================================================================== */
   function createCaseDialog({ onNavigate }) {
     const dialog = $('case-dialog');
-    const text = {
-      title: $('case-title'), meta: $('case-meta'), challenge: $('case-challenge'),
-      role: $('case-role'), approach: $('case-approach'), outcome: $('case-outcome'),
-      counter: $('case-counter'),
-    };
+    const slideshow = createSlideshow();
     let currentIndex = 0;
 
     function render(index) {
       const project = PROJECTS[index];
       currentIndex = index;
-
-      text.counter.textContent = `${index + 1} / ${PROJECTS.length}`;
-      text.title.textContent = project.title;
-      text.meta.textContent = projectLabel(project);
-      text.challenge.textContent = project.challenge;
-      text.role.textContent = project.role;
-      text.approach.textContent = project.approach;
-      text.outcome.textContent = project.outcome;
-      $('case-cover').replaceChildren(createCover(index));
-
-      const facts = [['PLATFORM', project.platform], ['YEAR', project.year], ['DURATION', project.duration], ['TOOLS', project.tools]];
-      $('case-facts').replaceChildren(...facts.map(([label, value]) =>
-        h('div', {}, h('small', {}, label), h('b', {}, String(value)))));
-      $('case-metrics').replaceChildren(...project.metrics.map(([value, label]) =>
-        h('div', {}, h('b', {}, value), h('span', {}, label))));
-      $('case-gallery').replaceChildren(...getImages(index).shots.map((src, k) =>
-        createGalleryItem(src, `${project.title} screenshot ${k + 1}`, k + 1)));
+      $('case-counter').textContent = `${index + 1} / ${PROJECTS.length}`;
+      $('case-title').textContent = project.title;
+      $('case-meta').textContent = project.label;
+      $('case-about').textContent = project.about;
+      $('case-tools').textContent = project.tools;
+      $('case-includes').replaceChildren(...project.includes.map((item) => h('li', {}, item)));
+      slideshow.show(index);
     }
 
-    const step = (delta) => onNavigate((currentIndex + delta + PROJECTS.length) % PROJECTS.length);
+    const stepProject = (delta) => onNavigate((currentIndex + delta + PROJECTS.length) % PROJECTS.length);
     $('case-close').addEventListener('click', () => dialog.close());
-    $('case-next').addEventListener('click', () => step(1));
-    $('case-prev').addEventListener('click', () => step(-1));
+    $('case-next').addEventListener('click', () => stepProject(1));
+    $('case-prev').addEventListener('click', () => stepProject(-1));
     dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+    // The arrow keys browse the slides; the footer buttons switch project.
     dialog.addEventListener('keydown', (event) => {
-      if (event.key === 'ArrowRight') step(1);
-      if (event.key === 'ArrowLeft') step(-1);
+      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+      event.preventDefault();
+      slideshow.step(event.key === 'ArrowRight' ? 1 : -1);
     });
 
     return {
       show(index) {
         render(index);
         if (!dialog.open) dialog.showModal();
+        slideshow.reset();
         dialog.scrollTop = 0;
       },
     };
   }
 
   /* ==========================================================================
-     Level select (map with a hopping pixel player)
+     Showcase (project map with a hopping pixel player)
      ========================================================================== */
   const PLAYER = {
     pixel: 4,
-    sprite: ['..HHHH..', '.HHHHHH.', '.SSSSSS.', '.SKSSKS.', '..SSSS..', '.PPPPPP.', 'PPPPPPPP', '.PPPPPP.', '.BB..BB.'],
-    colors: { H: '#F2C94C', S: '#FFC9A0', K: '#0A0A12', P: '#5B54D6', B: '#3FCFBF' },
+    // A girl with dark curly hair. H = hair, h = curl highlight, S = skin, K = eyes, P = top, B = leggings, D = shoes
+    sprite: [
+      '..HH..HH..',
+      '.HhHHhHhH.',
+      'HhHhHHhHhH',
+      'HHhHHHHhHH',
+      'HhSSSSSShH',
+      'hHSKSSKSHh',
+      'HhSSSSSShH',
+      'HhHHSSHHhH',
+      '.hHPPPPHh.',
+      '..PPPPPP..',
+      '..BB..BB..',
+      '..DD..DD..',
+    ],
+    colors: { H: '#1D1428', h: '#46365C', S: '#D9A27C', K: '#0A0A12', P: '#5B54D6', B: '#3FCFBF', D: '#F2C94C' },
   };
   const PLAYER_WIDTH = PLAYER.sprite[0].length * PLAYER.pixel;
 
-  /** Draws the sprite with box-shadows: one shadow per pixel on a single pixel-sized element. */
-  function paintPlayer(element) {
+  /** Draws a sprite with box-shadows: one shadow per pixel on a single pixel-sized element. */
+  function paintSprite(element, rows, pixel, colors = PLAYER.colors) {
     const shadows = [];
-    PLAYER.sprite.forEach((row, y) => {
+    rows.forEach((row, y) => {
       [...row].forEach((code, x) => {
-        if (code !== '.') shadows.push(`${x * PLAYER.pixel}px ${y * PLAYER.pixel}px 0 ${PLAYER.colors[code]}`);
+        if (code !== '.') shadows.push(`${x * pixel}px ${y * pixel}px 0 ${colors[code]}`);
       });
     });
     element.style.boxShadow = shadows.join(',');
   }
 
-  function createLevelSelect({ onOpen }) {
-    const track = $('level-track');
+  /** The header logo is the player's head (first eight rows of the sprite). */
+  function initLogo() {
+    paintSprite(document.querySelector('.logo-mark i'), PLAYER.sprite.slice(0, 8), 3);
+  }
+
+  function createShowcase({ onOpen }) {
+    const track = $('showcase-track');
     const scroller = track.parentElement;
     const player = $('player');
-    const openButton = $('level-open');
+    const openButton = $('showcase-open');
     const opened = new Set();
     let selectedIndex = -1;
 
     const nodes = PROJECTS.map((project, index) => {
-      const node = h('button', { type: 'button', class: 'level-node', 'aria-label': `Level ${index + 1}: ${project.title}` }, pad2(index + 1));
+      const node = h('button', { type: 'button', class: 'showcase-node', 'aria-label': `Project ${index + 1}: ${project.title}` }, pad2(index + 1));
       // Click selects first, a second click (or the button) opens the case file.
       node.addEventListener('click', () => (selectedIndex === index ? onOpen(index) : select(index)));
       node.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') select(index); });
@@ -636,7 +1160,8 @@ dialog[open]{animation:pop .2s steps(4)}
       return node;
     });
     track.append(...nodes);
-    paintPlayer(player);
+    paintSprite(player, PLAYER.sprite, PLAYER.pixel);
+    player.style.top = `${-(PLAYER.sprite.length * PLAYER.pixel + 2)}px`; // stand just above the nodes
 
     function movePlayerTo(node) {
       const center = node.offsetLeft + node.offsetWidth / 2;
@@ -650,11 +1175,11 @@ dialog[open]{animation:pop .2s steps(4)}
       const project = PROJECTS[index];
       selectedIndex = index;
       nodes.forEach((node, i) => node.classList.toggle('is-selected', i === index));
-      $('level-thumb').replaceChildren(createCover(index));
-      $('level-label').textContent = `LEVEL ${pad2(index + 1)}`;
-      $('level-title').textContent = project.title;
-      $('level-meta').textContent = projectLabel(project);
-      $('level-summary').textContent = project.challenge;
+      $('showcase-thumb').replaceChildren(createCover(index));
+      $('showcase-label').textContent = `PROJECT ${pad2(index + 1)}`;
+      $('showcase-title').textContent = project.title;
+      $('showcase-meta').textContent = project.label;
+      $('showcase-summary').textContent = project.summary;
       openButton.classList.toggle('is-opened', opened.has(index));
       movePlayerTo(nodes[index]);
     }
@@ -820,158 +1345,295 @@ dialog[open]{animation:pop .2s steps(4)}
   }
 
   /* ==========================================================================
-     3D star: follows the mouse and spins while the page scrolls
-     (a tiny software renderer: rotate, cull back faces, sort, flat-shade)
+     Tile cursor: a pixel frame that snaps to a 16px grid and locks onto
+     links and buttons (the normal cursor stays visible)
      ========================================================================== */
-  function initStar3d() {
+  function initTileCursor() {
     if (matchMedia('(hover: none)').matches) return; // touch-only devices: hidden via CSS too
 
-    const SIZE = 48;            // canvas pixels (shown at 2x)
-    const RADIUS = 18;          // star radius in canvas pixels
-    const CAMERA = 4;           // perspective distance
-    const TILT = .35;           // fixed forward tilt (rad) so the depth is visible
-    const OFFSET = 28;          // star centre sits this far down-right of the pointer (px)
-    const FOLLOW = prefersReducedMotion ? 1 : .18;  // 1 = no easing
-    const DAMPING = .9;
-    const SPIN_PER_PX = .003;   // rad/frame added per px scrolled
-    const MAX_SPIN = .5;
-    const AMBIENT = .4;
-    const BASE_COLOR = [242, 201, 76];
-    const OUTLINE = '#2A1F05';
-    const LIGHT = (() => { const v = [-.45, -.55, .7]; const len = Math.hypot(...v); return v.map((n) => n / len); })();
+    const GRID = 16;
+    const LOCK_PADDING = 6;
+    const INTERACTIVE = 'a[href], button, summary, label';
+    const frame = $('cursor-frame');
+    let pointer = null;
+    let visible = false;
 
-    // Geometry: a five-point star prism (front, back and ten side faces).
-    const POINTS = 5, OUTER = 1, INNER = .48, DEPTH = .3;
-    const ring = Array.from({ length: POINTS * 2 }, (_, i) => {
-      const angle = -Math.PI / 2 + i * Math.PI / POINTS;
-      const r = i % 2 ? INNER : OUTER;
-      return [Math.cos(angle) * r, Math.sin(angle) * r];
-    });
-    const faces = [
-      { normal: [0, 0, 1], verts: ring.map(([x, y]) => [x, y, DEPTH]) },
-      { normal: [0, 0, -1], verts: ring.map(([x, y]) => [x, y, -DEPTH]) },
-    ];
-    ring.forEach(([ax, ay], i) => {
-      const [bx, by] = ring[(i + 1) % ring.length];
-      let nx = by - ay, ny = -(bx - ax);
-      if (nx * (ax + bx) + ny * (ay + by) < 0) { nx = -nx; ny = -ny; } // point away from the centre
-      const len = Math.hypot(nx, ny);
-      faces.push({
-        normal: [nx / len, ny / len, 0],
-        verts: [[ax, ay, DEPTH], [bx, by, DEPTH], [bx, by, -DEPTH], [ax, ay, -DEPTH]],
-      });
-    });
-
-    const canvas = $('star-3d');
-    const ctx = canvas.getContext('2d', { willReadFrequently: true });
-    const half = canvas.offsetWidth / 2 || SIZE;
-    let angle = .6, spin = 0;
-    let x = 0, y = 0, targetX = 0, targetY = 0;
-    let visible = false, running = false, lastScrollY = scrollY;
-
-    const rotate = ([px, py, pz], cosY, sinY, cosX, sinX) => {
-      const x1 = px * cosY + pz * sinY;
-      const z1 = -px * sinY + pz * cosY;
-      return [x1, py * cosX - z1 * sinX, py * sinX + z1 * cosX];
-    };
-
-    function render() {
-      const cosY = Math.cos(angle), sinY = Math.sin(angle), cosX = Math.cos(TILT), sinX = Math.sin(TILT);
-      const visibleFaces = [];
-      for (const face of faces) {
-        const normal = rotate(face.normal, cosY, sinY, cosX, sinX);
-        if (normal[2] <= .02) continue; // back-face culling
-        const points = face.verts.map((v) => rotate(v, cosY, sinY, cosX, sinX));
-        visibleFaces.push({ normal, points, depth: points.reduce((sum, p) => sum + p[2], 0) / points.length });
-      }
-      visibleFaces.sort((a, b) => a.depth - b.depth); // far to near
-
-      ctx.clearRect(0, 0, SIZE, SIZE);
-      ctx.lineWidth = 1;
-      ctx.strokeStyle = OUTLINE;
-      for (const { normal, points } of visibleFaces) {
-        const light = AMBIENT + (1 - AMBIENT) * Math.max(0, normal[0] * LIGHT[0] + normal[1] * LIGHT[1] + normal[2] * LIGHT[2]);
-        ctx.fillStyle = `rgb(${BASE_COLOR.map((c) => Math.round(c * light)).join(',')})`;
-        ctx.beginPath();
-        points.forEach(([px, py, pz], i) => {
-          const scale = RADIUS * CAMERA / (CAMERA - pz);
-          if (i) ctx.lineTo(SIZE / 2 + px * scale, SIZE / 2 + py * scale);
-          else ctx.moveTo(SIZE / 2 + px * scale, SIZE / 2 + py * scale);
-        });
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-      }
-
-      // Remove anti-aliasing so the star keeps hard pixel edges.
-      const image = ctx.getImageData(0, 0, SIZE, SIZE);
-      for (let i = 3; i < image.data.length; i += 4) image.data[i] = image.data[i] > 110 ? 255 : 0;
-      ctx.putImageData(image, 0, 0);
+    function place(x, y, width, height) {
+      frame.style.width = `${width}px`;
+      frame.style.height = `${height}px`;
+      frame.style.transform = `translate(${x}px, ${y}px)`;
     }
 
-    function frame() {
-      x += (targetX - x) * FOLLOW;
-      y += (targetY - y) * FOLLOW;
-      angle += spin;
-      spin *= DAMPING;
-      canvas.style.transform = `translate(${x - half}px, ${y - half}px)`;
-      render();
-      if (Math.abs(targetX - x) > .3 || Math.abs(targetY - y) > .3 || Math.abs(spin) > .002) {
-        requestAnimationFrame(frame);
+    function update() {
+      if (!pointer || !visible) return;
+      const hovered = document.elementFromPoint(pointer.x, pointer.y);
+      const target = hovered ? hovered.closest(INTERACTIVE) : null;
+      if (target) {
+        const rect = target.getBoundingClientRect();
+        place(rect.left - LOCK_PADDING, rect.top - LOCK_PADDING, rect.width + LOCK_PADDING * 2, rect.height + LOCK_PADDING * 2);
       } else {
-        running = false;
+        place(Math.floor(pointer.x / GRID) * GRID, Math.floor(pointer.y / GRID) * GRID, GRID, GRID);
       }
-    }
-
-    function start() {
-      if (running) return;
-      running = true;
-      requestAnimationFrame(frame);
+      frame.classList.toggle('is-locked', Boolean(target));
     }
 
     document.addEventListener('pointermove', (event) => {
       if (event.pointerType === 'touch') return;
-      targetX = event.clientX + OFFSET;
-      targetY = event.clientY + OFFSET;
-      if (!visible) { // appear at the pointer instead of flying in from a corner
-        visible = true;
-        x = targetX;
-        y = targetY;
-        canvas.classList.add('is-visible');
-      }
-      start();
+      pointer = { x: event.clientX, y: event.clientY };
+      if (visible) { update(); return; }
+      visible = true;
+      frame.style.transition = 'none'; // appear in place instead of sliding in from the corner
+      update();
+      void frame.offsetWidth;          // flush styles before transitions come back
+      frame.style.transition = '';
+      frame.classList.add('is-visible');
     });
     document.documentElement.addEventListener('pointerleave', () => {
       visible = false;
-      canvas.classList.remove('is-visible');
+      frame.classList.remove('is-visible');
     });
+    // Page scrolling moves elements under a still pointer.
+    addEventListener('scroll', update, { passive: true });
+    document.addEventListener('close', update, true); // a closed dialog can change what is under the pointer
+  }
 
-    if (!prefersReducedMotion) {
-      addEventListener('scroll', () => {
-        const deltaY = scrollY - lastScrollY;
-        lastScrollY = scrollY;
-        spin = Math.max(-MAX_SPIN, Math.min(MAX_SPIN, spin + deltaY * SPIN_PER_PX));
-        start();
-      }, { passive: true });
+  /* ==========================================================================
+     About: languages show their greeting on hover or focus (CSS) and on tap
+     ========================================================================== */
+  function initLanguages() {
+    const buttons = [...document.querySelectorAll('.language')];
+    const closeAll = () => buttons.forEach((button) => button.classList.remove('is-open'));
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', (event) => {
+        if (event.pointerType === 'mouse') return; // mouse users get the hover tooltip
+        const open = !button.classList.contains('is-open');
+        closeAll();
+        button.classList.toggle('is-open', open);
+      });
+    });
+    document.addEventListener('click', (event) => { if (!event.target.closest('.language')) closeAll(); });
+  }
+
+  /* ==========================================================================
+     Tabs (shared by the profile card and the services menu; arrow keys supported)
+     ========================================================================== */
+  function createTabs({ tablist, orientation = 'horizontal', onSelect = () => {} }) {
+    const tabs = [...tablist.querySelectorAll('[role="tab"]')];
+    const panels = tabs.map((tab) => $(tab.getAttribute('aria-controls')));
+    const [previousKey, nextKey] = orientation === 'vertical' ? ['ArrowUp', 'ArrowDown'] : ['ArrowLeft', 'ArrowRight'];
+
+    function select(index, { focus = false } = {}) {
+      tabs.forEach((tab, i) => {
+        const active = i === index;
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+        panels[i].hidden = !active;
+      });
+      if (focus) tabs[index].focus();
+      onSelect(index);
     }
 
-    render();
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => select(index));
+      tab.addEventListener('keydown', (event) => {
+        if (event.key !== previousKey && event.key !== nextKey) return;
+        event.preventDefault();
+        const step = event.key === nextKey ? 1 : -1;
+        select((index + step + tabs.length) % tabs.length, { focus: true });
+      });
+    });
+  }
+
+  /* ==========================================================================
+     About: profile tabs, with skill bars that fill when shown
+     ========================================================================== */
+  function initProfileTabs() {
+    const sheet = $('profile-sheet');
+
+    // Restart the bar animation: drop the class, flush styles, add it back.
+    function fillBars() {
+      sheet.classList.remove('is-filled');
+      void sheet.offsetWidth;
+      sheet.classList.add('is-filled');
+    }
+
+    createTabs({ tablist: $('profile-tabs'), onSelect: fillBars });
+
+    // Bars start empty (JS only) and fill the first time the card is visible.
+    sheet.classList.add('skills-animate');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        fillBars();
+        observer.disconnect();
+      }, { threshold: .3 });
+      observer.observe(sheet);
+    } else {
+      sheet.classList.add('is-filled');
+    }
+  }
+
+  /* ==========================================================================
+     Services: "build your project". Tick what you need, then email the list.
+     ========================================================================== */
+  const ICON_PIXEL = 4;
+  const ICON_COLORS = { W: '#EDEAD8', G: '#F2C94C', C: '#3FCFBF', I: '#5B54D6', M: '#A9A8BD' };
+  const SERVICE_ICONS = {
+    ui: [
+      'WWWWWWWWWWWWWWWW',
+      'WIGICIIIIIIIIIIW',
+      'WWWWWWWWWWWWWWWW',
+      'WCCCWGGGGGGGGGGW',
+      'WCCCW..........W',
+      'WCCCWMMMMMMMM..W',
+      'WCCCW..........W',
+      'WCCCWMMMMMM....W',
+      'WCCCW..........W',
+      'WCCCWIIIII.IIIIW',
+      'WWWWWWWWWWWWWWWW',
+    ],
+    brand: [
+      '.GGGG........C..',
+      'GGGGGGIIIII.CCC.',
+      'GGGGGGIIIII.CCC.',
+      'GGGGGGIIIIICCCCC',
+      'GGGGGGIIIIICCCCC',
+      '.GGGG.IIIIICCCCC',
+      '................',
+      'GGGGCCCCIIIIWWWW',
+      'GGGGCCCCIIIIWWWW',
+      'GGGGCCCCIIIIWWWW',
+    ],
+    graphic: [
+      '..WWWWWWWWWWWW..',
+      '..WCCCCCCCCCCW..',
+      '..WCCCCCGGCCCW..',
+      '..WCCCCGGGGCCW..',
+      '..WCCCCCGGCCCW..',
+      '..WCIICCCCCCCW..',
+      '..WIIIIICCIIIW..',
+      '..WIIIIIIIIIIW..',
+      '..WWWWWWWWWWWW..',
+      '..MMMMMMMMMMMM..',
+      '..MMMMMM........',
+    ],
+  };
+
+  function initServiceBuilder() {
+    document.querySelectorAll('.service-icon i').forEach((element) => {
+      const rows = SERVICE_ICONS[element.dataset.icon];
+      paintSprite(element, rows, ICON_PIXEL, ICON_COLORS);
+      // Centre the sprite in its frame.
+      element.style.left = '50%';
+      element.style.top = '50%';
+      element.style.transform = `translate(${-rows[0].length * ICON_PIXEL / 2}px, ${-rows.length * ICON_PIXEL / 2}px)`;
+    });
+
+    const email = $('copy-email').querySelector('span').textContent.trim();
+    const groups = [...document.querySelectorAll('.builder-group')];
+    const boxes = [...document.querySelectorAll('.pick input')];
+    const tray = { items: $('tray-items'), count: $('tray-count'), hint: $('tray-hint'), actions: $('tray-actions'), send: $('tray-send') };
+
+    const selection = () => groups
+      .map((group) => ({
+        title: group.querySelector('h3').textContent,
+        items: [...group.querySelectorAll('input:checked')].map((box) => box.value),
+      }))
+      .filter((group) => group.items.length);
+
+    function update() {
+      const chosen = selection();
+      const total = chosen.reduce((sum, group) => sum + group.items.length, 0);
+      tray.items.replaceChildren(...chosen.flatMap((group) => group.items.map((item) => h('li', {}, item))));
+      tray.count.textContent = total ? `${total} selected` : '';
+      tray.hint.hidden = total > 0;
+      tray.actions.hidden = total === 0;
+
+      // The email is prefilled with the chosen items, grouped by service.
+      const lines = ['Hi,', '', 'I’d like help with:', ''];
+      chosen.forEach((group) => lines.push(group.title, ...group.items.map((item) => `- ${item}`), ''));
+      lines.push('A bit about my project:', '');
+      tray.send.href = `mailto:${email}?subject=${encodeURIComponent('Project enquiry')}&body=${encodeURIComponent(lines.join('\r\n'))}`;
+    }
+
+    boxes.forEach((box) => box.addEventListener('change', update));
+    $('tray-clear').addEventListener('click', () => {
+      boxes.forEach((box) => { box.checked = false; });
+      update();
+    });
+    update();
+  }
+
+  /* ==========================================================================
+     SEO: describe the projects to search engines (generated from PROJECTS)
+     ========================================================================== */
+  function initProjectsSchema() {
+    const schema = {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: 'Selected UI/UX and design projects',
+      itemListElement: PROJECTS.map((project, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        item: { '@type': 'CreativeWork', name: project.title, description: project.about },
+      })),
+    };
+    const script = h('script', { type: 'application/ld+json' });
+    script.textContent = JSON.stringify(schema);
+    document.head.append(script);
+  }
+
+  /* ==========================================================================
+     Scroll reveal: sections and components fade up once as they enter the screen
+     ========================================================================== */
+  const REVEAL_SELECTOR = [
+    'section > .wrap > h2', '.about-bio', '.sheet', '.power-up', '.job', '.showcase-scroller', '.showcase-detail',
+    '.services-intro', '.builder', '.contact > p', '.contact > .copy-email',
+  ].join(', ');
+
+  function initReveal() {
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) return;
+    const targets = [...document.querySelectorAll(REVEAL_SELECTOR)];
+    const siblingCount = new Map();
+    for (const element of targets) { // stagger siblings (for example the job rows) slightly
+      const index = siblingCount.get(element.parentElement) ?? 0;
+      siblingCount.set(element.parentElement, index + 1);
+      element.setAttribute('data-reveal', '');
+      element.style.setProperty('--reveal-delay', `${Math.min(index, 5) * .06}s`);
+    }
+    document.documentElement.classList.add('js-reveal');
+
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    }, { threshold: .12, rootMargin: '0px 0px -6% 0px' });
+    targets.forEach((element) => observer.observe(element));
   }
 
   /* ==========================================================================
      Init
      ========================================================================== */
   function openCaseFile(index) {
-    levelSelect.markOpened(index);
+    showcase.markOpened(index);
     caseDialog.show(index);
   }
 
   const caseDialog = createCaseDialog({ onNavigate: openCaseFile });
-  const levelSelect = createLevelSelect({ onOpen: openCaseFile });
+  const showcase = createShowcase({ onOpen: openCaseFile });
   initHeroGrid();
   initTerminal();
   initCopyEmail();
-  initStar3d();
+  initLanguages();
+  initProfileTabs();
+  initProjectsSchema();
+  initLogo();
+  initServiceBuilder();
+  initReveal();
+  initTileCursor();
 })();
 </script>
 </body>
